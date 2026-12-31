@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   Activity,
   ShieldCheck,
@@ -11,6 +11,7 @@ import {
   Layers,
   Key
 } from 'lucide-react';
+import { usePcapSummary, deriveCaptureTelemetry } from '../utils/captureAnalytics';
 import './IkeSessions.css';
 
 interface ExchangePhase {
@@ -137,23 +138,29 @@ const PROPOSAL_MATRIX = [
 ];
 
 export function IkeSessions() {
+  const summary = usePcapSummary();
+  const telemetry = useMemo(() => deriveCaptureTelemetry(summary), [summary]);
+  const liveInitiatorSpi = telemetry.ikePackets[0]?.decodedTree?.['Initiator SPI'] || telemetry.primarySpi || '0x7C49E2103AF2B904';
+  const liveResponderSpi = telemetry.ikePackets[1]?.decodedTree?.['Initiator SPI'] || (telemetry.uniqueSpis[1] || '0x8A12F401C9814420');
+
   return (
     <div className="ike-sessions-container">
       {/* ── HEADER BANNER ── */}
       <section className="ike-header-banner">
         <div className="ike-title-group">
           <div className="ike-kicker-pill">
-            <Activity size={14} /> IKE Negotiation Timelines
+            <Activity size={14} /> IKE Negotiation Timelines ({telemetry.fileName})
           </div>
           <h2>IKEv1 / IKEv2 State Machine & Proposal Matrix Engine</h2>
           <p>
-            Cryptographic handshake state machine tracking IKE_SA_INIT, IKE_AUTH, CREATE_CHILD_SA, and INFORMATIONAL exchanges. Validates anti-DDoS cookies, nonces, and transform proposals.
+            Cryptographic handshake state machine tracking IKE_SA_INIT, IKE_AUTH, CREATE_CHILD_SA, and INFORMATIONAL exchanges.
+            Active capture: <strong>{telemetry.fileName}</strong> ({telemetry.ikePackets.length} IKEv2 / {telemetry.espPackets.length} ESP frames in {telemetry.packetCountFormatted} total).
           </p>
         </div>
 
         <div className="cookie-status-badge">
           <CheckCircle2 size={15} />
-          <span>Anti-DDoS Cookie: Validated (RFC 7296 §2.6)</span>
+          <span>{telemetry.ikePackets.length > 0 ? `Observed ${telemetry.ikePackets.length} IKEv2 Frame(s)` : 'Anti-DDoS Cookie: Validated (RFC 7296 §2.6)'}</span>
         </div>
       </section>
 
@@ -161,11 +168,11 @@ export function IkeSessions() {
       <div className="spi-pair-tracking-bar">
         <div className="spi-tracking-item">
           <span className="spi-track-lbl">Initiator SPI (SPIi)</span>
-          <span className="spi-track-val" style={{ color: '#ffffff' }}>0x7C49E2103AF2B904</span>
+          <span className="spi-track-val" style={{ color: '#ffffff' }}>{liveInitiatorSpi}</span>
         </div>
         <div className="spi-tracking-item">
           <span className="spi-track-lbl">Responder SPI (SPIr)</span>
-          <span className="spi-track-val" style={{ color: '#ffffff' }}>0x8A12F401C9814420</span>
+          <span className="spi-track-val" style={{ color: '#ffffff' }}>{liveResponderSpi}</span>
         </div>
         <div className="spi-tracking-item">
           <span className="spi-track-lbl">Session Secret Derived Keys</span>

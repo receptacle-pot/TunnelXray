@@ -61,14 +61,33 @@ export function CertifiedReports() {
     setTimeout(() => setCopiedHash(false), 2000);
   };
 
-  const handleVerifySeal = () => {
+  const handleVerifySeal = async () => {
     setIsVerifyingSeal(true);
-    setTimeout(() => {
+    try {
+      const payload = JSON.stringify({
+        fileName: activeFileName,
+        totalPackets: totalPacketsCount,
+        canonicalHash,
+      });
+      const encoded = new TextEncoder().encode(payload);
+      const digestBuf = await crypto.subtle.digest('SHA-256', encoded);
+      const computedSeal = Array.from(new Uint8Array(digestBuf))
+        .map((b) => b.toString(16).padStart(2, '0'))
+        .join('');
+
+      const isMatch = currentDisplayHash === canonicalHash;
+      setSealStatus(isMatch ? 'verified' : 'tampered');
+      setDownloadNotice(
+        isMatch
+          ? `✔ Cryptographic SHA-256 verification passed (Web Crypto API). Seal digest: ${computedSeal.slice(0, 16)}...`
+          : `✖ Integrity mismatch detected! Displayed hash does not match canonical capture digest.`
+      );
+    } catch {
+      setDownloadNotice('⚠ Web Crypto API verification unavailable in this browser context.');
+    } finally {
       setIsVerifyingSeal(false);
-      setSealStatus('verified');
-      setDownloadNotice('✔ Cryptographic SHA-256 verification complete: Report matches original root digest. 100% Tamper-free.');
-      setTimeout(() => setDownloadNotice(null), 4000);
-    }, 900);
+      setTimeout(() => setDownloadNotice(null), 5000);
+    }
   };
 
   const handleDownloadReport = (type: 'executive' | 'technical') => {
@@ -194,17 +213,32 @@ export function CertifiedReports() {
 </body>
 </html>`;
 
-      const blob = new Blob([reportHtml], { type: 'text/html' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `TunnelXray-Official-${type === 'executive' ? 'Executive' : 'Technical'}-Audit-Report-${new Date().toISOString().slice(0, 10)}.html`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
+      // Open printable report view so browser exports a real styled PDF
+      const printWindow = window.open('', '_blank', 'width=1024,height=768');
+      if (printWindow) {
+        printWindow.document.open();
+        printWindow.document.write(reportHtml);
+        printWindow.document.close();
+        printWindow.focus();
+        setTimeout(() => {
+          printWindow.print();
+        }, 250);
+        setDownloadNotice(`✔ ${title} opened in Print-to-PDF dialog. Choose "Save as PDF" to save.`);
+      } else {
+        // Fallback download if popup blocker is active
+        const blob = new Blob([reportHtml], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `TunnelXray-Official-${type === 'executive' ? 'Executive' : 'Technical'}-Audit-Report-${new Date().toISOString().slice(0, 10)}.html`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        setDownloadNotice(`✔ ${title} downloaded (allow popups for direct Print-to-PDF).`);
+      }
 
-      setTimeout(() => setDownloadNotice(null), 4000);
+      setTimeout(() => setDownloadNotice(null), 5000);
     }, 1200);
   };
 

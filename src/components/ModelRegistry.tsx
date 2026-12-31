@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   Cpu,
   GitBranch,
@@ -18,6 +18,7 @@ import {
   Terminal,
   Zap
 } from 'lucide-react';
+import { usePcapSummary, deriveCaptureTelemetry } from '../utils/captureAnalytics';
 import './ModelRegistry.css';
 
 export interface ModelVersion {
@@ -99,8 +100,11 @@ const INITIAL_MODELS: ModelVersion[] = [
 ];
 
 export function ModelRegistry() {
+  const summary = usePcapSummary();
+  const telemetry = useMemo(() => deriveCaptureTelemetry(summary), [summary]);
   const [models, setModels] = useState<ModelVersion[]>(INITIAL_MODELS);
   const [activeVersion, setActiveVersion] = useState<string>('v2.4.0');
+  void telemetry;
 
   // Retraining state
   const [isRetraining, setIsRetraining] = useState(false);

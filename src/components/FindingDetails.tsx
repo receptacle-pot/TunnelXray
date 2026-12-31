@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import {
   FileText,
   ShieldAlert,
@@ -14,6 +14,7 @@ import {
   AlertTriangle,
   ArrowRight
 } from 'lucide-react';
+import { usePcapSummary, deriveCaptureTelemetry } from '../utils/captureAnalytics';
 import './FindingDetails.css';
 
 interface DossierItem {
@@ -147,12 +148,40 @@ end`
   }
 ];
 
-export function FindingDetails() {
-  const [selectedDossier, setSelectedDossier] = useState<string>('FND-01');
+export interface FindingDetailsProps {
+  selectedFindingId?: string;
+}
+
+export function FindingDetails({ selectedFindingId }: FindingDetailsProps = {}) {
+  const summary = usePcapSummary();
+  const telemetry = useMemo(() => deriveCaptureTelemetry(summary), [summary]);
+  const [selectedDossier, setSelectedDossier] = useState<string>(selectedFindingId || 'FND-01');
   const [activeVendorTab, setActiveVendorTab] = useState<'cisco' | 'strongswan' | 'fortios'>('cisco');
   const [copied, setCopied] = useState(false);
 
-  const dossier = DOSSIERS.find(d => d.id === selectedDossier) || DOSSIERS[0];
+  useEffect(() => {
+    if (selectedFindingId) {
+      setSelectedDossier(selectedFindingId);
+    }
+  }, [selectedFindingId]);
+
+  const baseDossier = DOSSIERS.find(d => d.id === selectedDossier) || DOSSIERS[0];
+  const livePacket =
+    telemetry.espPackets[0] || telemetry.ikePackets[0] || summary?.dissectedPackets?.[0];
+  const dossier = baseDossier && livePacket
+    ? {
+        ...baseDossier,
+        evidenceAttachment: {
+          ...baseDossier.evidenceAttachment,
+          frameNumber: livePacket.frameNum,
+          spi: livePacket.spi !== '0x00000000' ? livePacket.spi : baseDossier.evidenceAttachment.spi,
+          timestamp: `${telemetry.fileName} @ ${livePacket.timestamp}`,
+          protocol: livePacket.protocol,
+          hexSnippet: livePacket.hexDump.split('\n')[0] || baseDossier.evidenceAttachment.hexSnippet,
+          detectionReason: `Correlated against live capture ${telemetry.fileName} (${telemetry.packetCountFormatted} frames, ${telemetry.droppedPackets} drops). ${baseDossier.evidenceAttachment.detectionReason}`,
+        },
+      }
+    : baseDossier;
 
   const handleCopy = () => {
     if (!dossier) return;

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import {
   Lock,
   ShieldCheck,
@@ -10,6 +10,7 @@ import {
   Layers,
   FileCheck
 } from 'lucide-react';
+import { usePcapSummary, deriveCaptureTelemetry } from '../utils/captureAnalytics';
 import './CryptoAnalysis.css';
 
 const STANDARDS_RULES = [
@@ -96,25 +97,28 @@ const STANDARDS_RULES = [
 ];
 
 export function CryptoAnalysis() {
+  const summary = usePcapSummary();
+  const telemetry = useMemo(() => deriveCaptureTelemetry(summary), [summary]);
+
   return (
     <div className="crypto-analysis-container">
       {/* ── HEADER BANNER ── */}
       <section className="crypto-header-banner">
         <div>
           <div className="crypto-kicker-pill">
-            <Lock size={14} /> Cryptographic Security & RFC Standards
+            <Lock size={14} /> Cryptographic Security & RFC Standards ({telemetry.fileName})
           </div>
           <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#ffffff', marginBottom: '0.25rem' }}>
             RFC 8247 · RFC 8221 · NIST SP 800-77 Rev. 1 Compliance Matrix
           </h2>
           <p style={{ fontSize: '0.82rem', color: '#94a3b8', maxWidth: '720px' }}>
-            Automated compliance evaluation of authenticated encryption (AEAD), Diffie-Hellman modulus sizes, Perfect Forward Secrecy (PFS) validation, and immediate deprecation flags.
+            Automated compliance evaluation on <strong>{telemetry.fileName}</strong> ({telemetry.packetCountFormatted} frames, {telemetry.hardenedPct}% hardened, {telemetry.ipsecPercentage}% IPsec). Validates authenticated encryption (AEAD), Diffie-Hellman modulus sizes, and PFS rotation.
           </p>
         </div>
 
         <div className="standards-compliance-pill">
           <ShieldCheck size={16} />
-          <span>Core Profile: 100% NIST SP 800-77 Rev. 1 Compliant</span>
+          <span>{telemetry.isPlaintextHeavy ? 'Review Required: Low Encrypted Ratio' : 'Core Profile: NIST SP 800-77 Rev. 1 Compliant'}</span>
         </div>
       </section>
 

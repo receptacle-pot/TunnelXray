@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   BrainCircuit,
   Cpu,
@@ -14,6 +14,7 @@ import {
   Layers,
   HelpCircle
 } from 'lucide-react';
+import { usePcapSummary, deriveCaptureTelemetry } from '../utils/captureAnalytics';
 import './AiAnalytics.css';
 
 interface ConfusionMatrixCell {
@@ -71,6 +72,8 @@ const CONFIDENCE_INTERVALS: ConfidenceInterval[] = [
 ];
 
 export function AiAnalytics() {
+  const summary = usePcapSummary();
+  const telemetry = useMemo(() => deriveCaptureTelemetry(summary), [summary]);
   const [selectedClassIdx, setSelectedClassIdx] = useState<number>(0);
 
   return (
@@ -107,8 +110,8 @@ export function AiAnalytics() {
               <span className="kpi-l">Macro ROC-AUC</span>
             </div>
             <div className="ai-kpi-box">
-              <span className="kpi-v">25,080</span>
-              <span className="kpi-l">Evaluated Test Flows</span>
+              <span className="kpi-v">{summary ? telemetry.packetCountFormatted : '25,080'}</span>
+              <span className="kpi-l">{summary ? `Frames (${telemetry.fileName})` : 'Evaluated Test Flows'}</span>
             </div>
           </div>
         </div>

@@ -30,9 +30,15 @@ dist-ssr
 audit_screenshots/
 screenshots/
 scratch/
+ppt_assets/
 *.png
 !public/*.png
 !src/assets/*.png
 test-*.mjs
 verify-*.mjs
 screenshot_*.cjs
+__pycache__/
+*.pyc
+backend/data/*.db
+backend/models/*.pkl
+testbed/captures/*.pcap

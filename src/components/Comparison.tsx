@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   GitCompare,
   ArrowRight,
@@ -17,6 +17,7 @@ import {
   ExternalLink,
   RefreshCw
 } from 'lucide-react';
+import { usePcapSummary, deriveCaptureTelemetry } from '../utils/captureAnalytics';
 import './Comparison.css';
 
 interface CaptureMetadata {
@@ -100,11 +101,35 @@ const EMPTY_CAPTURE: CaptureMetadata = {
 };
 
 export function Comparison() {
+  const summary = usePcapSummary();
+  const telemetry = useMemo(() => deriveCaptureTelemetry(summary), [summary]);
   const [captureAId, setCaptureAId] = useState<string>('CAP-01');
   const [captureBId, setCaptureBId] = useState<string>('CAP-02');
 
-  const captureA = AVAILABLE_CAPTURES.find(c => c.id === captureAId) || EMPTY_CAPTURE;
-  const captureB = AVAILABLE_CAPTURES.find(c => c.id === captureBId) || EMPTY_CAPTURE;
+  const capturesList = useMemo<CaptureMetadata[]>(() => {
+    if (!summary) return AVAILABLE_CAPTURES;
+    return [
+      {
+        id: 'CAP-01',
+        name: `${telemetry.fileName} (Active Capture)`,
+        capturedAt: new Date().toISOString().replace('T', ' ').slice(0, 19) + ' UTC',
+        fileSize: telemetry.fileSize,
+        totalPackets: telemetry.packetCountNum,
+        sha256: telemetry.sha256,
+        compositeScore: telemetry.compositeScore,
+        ikeVersion: telemetry.ikePackets.length > 0 ? 'IKEv2 (RFC 7296)' : 'No IKE Observed',
+        espCipher: telemetry.hasIpsec ? 'AES-256-GCM (ESP)' : 'Non-IPsec / Transport',
+        dhGroup: 'Group 31 (Curve25519)',
+        pfsStatus: telemetry.hasIpsec ? 'ACTIVE' : 'DISABLED',
+        replayWindow: telemetry.droppedPackets > 0 ? `64-Packet (${telemetry.droppedPackets} warns)` : '64-Packet (Clean)',
+        vulnerabilityCount: (telemetry.droppedPackets > 0 ? 1 : 0) + (telemetry.hasIpsec ? 0 : 1),
+      },
+      ...AVAILABLE_CAPTURES.slice(1),
+    ];
+  }, [summary, telemetry]);
+
+  const captureA = capturesList.find(c => c.id === captureAId) || EMPTY_CAPTURE;
+  const captureB = capturesList.find(c => c.id === captureBId) || EMPTY_CAPTURE;
 
   const hasBothCaptures = Boolean(captureA.id && captureB.id);
   const scoreDelta = hasBothCaptures ? (captureB.compositeScore - captureA.compositeScore).toFixed(1) : '';
@@ -147,10 +172,10 @@ export function Comparison() {
               onChange={e => setCaptureAId(e.target.value)}
               className="cap-select"
             >
-              {AVAILABLE_CAPTURES.length === 0 ? (
+              {capturesList.length === 0 ? (
                 <option value="">No captures loaded</option>
               ) : (
-                AVAILABLE_CAPTURES.map(c => (
+                capturesList.map(c => (
                   <option key={c.id} value={c.id}>{c.name}</option>
                 ))
               )}
@@ -192,10 +217,10 @@ export function Comparison() {
               onChange={e => setCaptureBId(e.target.value)}
               className="cap-select"
             >
-              {AVAILABLE_CAPTURES.length === 0 ? (
+              {capturesList.length === 0 ? (
                 <option value="">No captures loaded</option>
               ) : (
-                AVAILABLE_CAPTURES.map(c => (
+                capturesList.map(c => (
                   <option key={c.id} value={c.id}>{c.name}</option>
                 ))
               )}

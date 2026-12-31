@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   FileCheck,
   CheckCircle2,
@@ -15,6 +15,7 @@ import {
   RefreshCw,
   Check
 } from 'lucide-react';
+import { usePcapSummary, deriveCaptureTelemetry } from '../utils/captureAnalytics';
 import './PolicyCompliance.css';
 
 interface ComplianceCheck {
@@ -99,19 +100,51 @@ const POLICY_CHECKS: ComplianceCheck[] = [
 ];
 
 export function PolicyCompliance() {
+  const summary = usePcapSummary();
+  const telemetry = useMemo(() => deriveCaptureTelemetry(summary), [summary]);
   const [filterCategory, setFilterCategory] = useState<string>('ALL');
 
-  const filteredChecks = POLICY_CHECKS.filter(c =>
+  const evaluatedChecks = useMemo(() => POLICY_CHECKS.map((c) => {
+    if (!summary) return c;
+    if (c.id === 'POL-01') {
+      return {
+        ...c,
+        status: telemetry.hasIpsec ? ('PASS' as const) : ('WARNING' as const),
+        observedConfiguration: telemetry.hasIpsec
+          ? `IPsec traffic (${telemetry.ipsecPercentage}%) observed in ${telemetry.fileName}; ${telemetry.hardenedPct}% hardened frames.`
+          : `No ESP/IKE/AH frames detected in ${telemetry.fileName} (${telemetry.packetCountFormatted} packets).`,
+      };
+    }
+    if (c.id === 'POL-03') {
+      return {
+        ...c,
+        status: telemetry.ikePackets.length > 0 || telemetry.hasIpsec ? ('PASS' as const) : ('WARNING' as const),
+        observedConfiguration: telemetry.ikePackets.length > 0
+          ? `${telemetry.ikePackets.length} IKEv2 frame(s) verified in ${telemetry.fileName} (SPI ${telemetry.primarySpi}).`
+          : `No IKEv2 signaling observed in ${telemetry.fileName}; pre-established or non-IPsec capture.`,
+      };
+    }
+    if (c.id === 'POL-06') {
+      return {
+        ...c,
+        status: telemetry.droppedPackets === 0 ? ('PASS' as const) : ('WARNING' as const),
+        observedConfiguration: `${telemetry.packetCountFormatted} frames inspected in ${telemetry.fileName}; ${telemetry.droppedPackets} retransmission/replay warning(s).`,
+      };
+    }
+    return c;
+  }), [summary, telemetry]);
+
+  const filteredChecks = evaluatedChecks.filter(c =>
     filterCategory === 'ALL' ? true : c.category === filterCategory
   );
 
-  const hasEvaluations = POLICY_CHECKS.some(c => !!c.observedConfiguration || c.status !== null);
+  const hasEvaluations = evaluatedChecks.some(c => !!c.observedConfiguration || c.status !== null);
 
   const stats = {
-    total: POLICY_CHECKS.length,
-    passed: POLICY_CHECKS.filter(c => c.status === 'PASS').length,
-    failed: POLICY_CHECKS.filter(c => c.status === 'FAIL').length,
-    warning: POLICY_CHECKS.filter(c => c.status === 'WARNING').length
+    total: evaluatedChecks.length,
+    passed: evaluatedChecks.filter(c => c.status === 'PASS').length,
+    failed: evaluatedChecks.filter(c => c.status === 'FAIL').length,
+    warning: evaluatedChecks.filter(c => c.status === 'WARNING').length
   };
 
   const compliancePercentage = hasEvaluations && stats.total > 0

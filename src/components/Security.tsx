@@ -73,6 +73,7 @@ export interface SecurityProps {
 
 export function Security({ initialSection }: SecurityProps = {}) {
   const [activeSection, setActiveSection] = useState<SecuritySection>(initialSection || 'assessment');
+  const [selectedFindingId, setSelectedFindingId] = useState<string>('FND-01');
 
   useEffect(() => {
     if (initialSection) {
@@ -81,6 +82,7 @@ export function Security({ initialSection }: SecurityProps = {}) {
   }, [initialSection]);
 
   const handleSelectFinding = (findingId: string) => {
+    setSelectedFindingId(findingId);
     setActiveSection('details');
   };
 
@@ -131,7 +133,7 @@ export function Security({ initialSection }: SecurityProps = {}) {
       <main className="security-main-viewport">
         {activeSection === 'assessment' && <SecurityAssessment />}
         {activeSection === 'findings' && <Findings onSelectFinding={handleSelectFinding} />}
-        {activeSection === 'details' && <FindingDetails />}
+        {activeSection === 'details' && <FindingDetails selectedFindingId={selectedFindingId} />}
         {activeSection === 'score' && <SecurityScore />}
         {activeSection === 'ai' && <AiAnalytics />}
         {activeSection === 'policy' && <PolicyCompliance />}

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   ShieldAlert,
   Target,
@@ -15,6 +15,7 @@ import {
   TrendingUp,
   FileCheck
 } from 'lucide-react';
+import { usePcapSummary, deriveCaptureTelemetry } from '../utils/captureAnalytics';
 import './SecurityAssessment.css';
 
 interface AttackVector {
@@ -191,10 +192,30 @@ const ROADMAP_ITEMS: MitigationRoadmap[] = [
 ];
 
 export function SecurityAssessment() {
+  const summary = usePcapSummary();
+  const telemetry = useMemo(() => deriveCaptureTelemetry(summary), [summary]);
   const [selectedVector, setSelectedVector] = useState<string>(ATTACK_VECTORS[0].id);
   const [activeRoadmap, setActiveRoadmap] = useState<number>(0);
 
-  const currentVector = ATTACK_VECTORS.find(v => v.id === selectedVector) || ATTACK_VECTORS[0];
+  const dynamicVectors = useMemo(() => ATTACK_VECTORS.map((v) => {
+    if (!summary) return v;
+    if (v.id === 'AV-01') {
+      return {
+        ...v,
+        observedSignals: `Evaluated ${telemetry.packetCountFormatted} frames in ${telemetry.fileName}. IPsec ratio: ${telemetry.ipsecPercentage}%, hardened frames: ${telemetry.hardenedPct}%.`,
+      };
+    }
+    if (v.id === 'AV-03') {
+      return {
+        ...v,
+        status: telemetry.droppedPackets > 0 ? ('MONITORED' as const) : ('MITIGATED' as const),
+        observedSignals: `RFC 4303 anti-replay window evaluated across ${telemetry.packetCountFormatted} frames: ${telemetry.droppedPackets} duplicate/retransmitted sequence event(s) observed.`,
+      };
+    }
+    return v;
+  }), [summary, telemetry]);
+
+  const currentVector = dynamicVectors.find(v => v.id === selectedVector) || dynamicVectors[0];
 
   return (
     <div className="security-assessment-viewport">
@@ -207,7 +228,7 @@ export function SecurityAssessment() {
           </div>
           <span className="sa-threat-posture-badge">
             <Crosshair size={13} />
-            <span>SOC Defense Stance: Hardened</span>
+            <span>SOC Defense Stance: {telemetry.isReplayRisk ? 'Elevated Monitoring' : 'Hardened'} ({telemetry.fileName})</span>
           </span>
         </div>
         <div className="sa-header-content">

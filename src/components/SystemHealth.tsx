@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   Activity,
   Server,
@@ -14,6 +14,7 @@ import {
   Wifi,
   HardDrive
 } from 'lucide-react';
+import { usePcapSummary, deriveCaptureTelemetry } from '../utils/captureAnalytics';
 import './SystemHealth.css';
 
 interface ServiceDiagnostic {
@@ -28,9 +29,12 @@ interface ServiceDiagnostic {
 }
 
 export function SystemHealth() {
+  const summary = usePcapSummary();
+  const telemetry = useMemo(() => deriveCaptureTelemetry(summary), [summary]);
   const [isPulsing, setIsPulsing] = useState(false);
   const [pulseNotice, setPulseNotice] = useState<string | null>(null);
   const [lastCheckTime, setLastCheckTime] = useState<string>('12:04:18 UTC');
+  void telemetry;
 
   const [services, setServices] = useState<ServiceDiagnostic[]>([
     {

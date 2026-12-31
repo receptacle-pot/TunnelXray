@@ -31,6 +31,18 @@ export function getSmtpConfig() {
   return { user, pass, host, port, secure, from, isConfigured };
 }
 
+function escapeHtml(input: string): string {
+  return String(input)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const CODE_RE = /^\d{6}$/;
+
 export async function sendVerificationEmail({
   to,
   name,
@@ -42,15 +54,37 @@ export async function sendVerificationEmail({
   code: string;
   type?: 'verification' | 'password_reset';
 }) {
+  if (!EMAIL_RE.test(String(to || '').trim())) {
+    return {
+      success: false,
+      delivered: false,
+      statusCode: 400,
+      error: 'Invalid recipient email address.',
+    };
+  }
+
+  if (!CODE_RE.test(String(code || '').trim())) {
+    return {
+      success: false,
+      delivered: false,
+      statusCode: 400,
+      error: 'Verification code must be a 6-digit numeric string.',
+    };
+  }
+
   const config = getSmtpConfig();
 
   if (!config.isConfigured) {
     return {
       success: false,
       delivered: false,
+      statusCode: 503,
       error: 'SMTP credentials are not configured on the server. Please set SMTP_USER and SMTP_PASS in .env.',
     };
   }
+
+  const safeCode = escapeHtml(String(code).trim());
+  const safeName = name ? escapeHtml(String(name).trim().slice(0, 100)) : '';
 
   try {
     const transporter = nodemailer.createTransport({
@@ -65,8 +99,8 @@ export async function sendVerificationEmail({
 
     const isReset = type === 'password_reset';
     const subject = isReset
-      ? `TunnelXray - Password Reset Security Code [${code}]`
-      : `TunnelXray - Verify Your Account [${code}]`;
+      ? `TunnelXray - Password Reset Security Code [${safeCode}]`
+      : `TunnelXray - Verify Your Account [${safeCode}]`;
 
     const html = `
       <!DOCTYPE html>
@@ -93,7 +127,7 @@ export async function sendVerificationEmail({
             <div class="logo-title">TunnelXray SOC</div>
           </div>
           <h1>${isReset ? 'Password Reset Verification' : 'Verify Your Email Address'}</h1>
-          <p>Hello${name ? ` ${name}` : ''},</p>
+          <p>Hello${safeName ? ` ${safeName}` : ''},</p>
           <p>${
             isReset
               ? 'We received a request to reset the password for your TunnelXray account. Enter the verification code below to authorize the password change:'
@@ -101,7 +135,7 @@ export async function sendVerificationEmail({
           }</p>
           
           <div class="code-box">
-            <div class="code-val">${code}</div>
+            <div class="code-val">${safeCode}</div>
             <div class="expiry-note">This code expires in 10 minutes.</div>
           </div>
 
@@ -122,21 +156,23 @@ export async function sendVerificationEmail({
 
     await transporter.sendMail({
       from: config.from,
-      to,
+      to: String(to).trim(),
       subject,
+      text: `Your verification code is: ${safeCode}. It expires in 10 minutes.`,
       html,
     });
 
     return {
       success: true,
       delivered: true,
-      message: `Verification code successfully sent to ${to}`,
+      message: `Verification code successfully sent to ${String(to).trim()}`,
     };
   } catch (error: any) {
     console.error('Error sending verification email via SMTP:', error);
     return {
       success: false,
       delivered: false,
+      statusCode: 500,
       error: error?.message || 'Failed to send email via SMTP server.',
     };
   }

@@ -1,37 +1,31 @@
-import React, { useState } from 'react';
+import React, { useState, Suspense, lazy } from 'react';
 import { AnimatedTopDock } from '@designcodeio/threeui';
 import '@designcodeio/threeui/style.css';
 import { DotPattern } from '@/components/ui/dot-pattern';
-import { Overview, ScenarioType } from './Overview';
-import { Analysis, AnalysisSection } from './Analysis';
-import { Security, SecuritySection } from './Security';
-import { Network, NetworkSection } from './Network';
-import { Data, DataSection } from './Data';
-import { Reports, ReportsSection } from './Reports';
-import { System, SystemSection } from './System';
+import { Overview, type ScenarioType } from './Overview';
+import type { AnalysisSection } from './Analysis';
+import type { SecuritySection } from './Security';
+import type { NetworkSection } from './Network';
+import type { DataSection } from './Data';
+import type { ReportsSection } from './Reports';
+import type { SystemSection } from './System';
 import { SubTabsMenu } from './SubTabsMenu';
 import { TunnelXrayLogo } from './TunnelXrayLogo';
 import {
-  Shield,
-  ShieldAlert,
   ShieldCheck,
-  Activity,
-  Cpu,
-  Lock,
-  Radio,
   RefreshCw,
   LogOut,
-  Sliders,
-  Terminal,
-  FileText,
-  ChevronRight,
-  Database,
-  Wifi,
-  Sparkles
 } from 'lucide-react';
 import './HomePage.css';
 import './TransparentTheme.css';
 import { pcapStore } from '../services/pcapStore';
+
+const Analysis = lazy(() => import('./Analysis').then((m) => ({ default: m.Analysis })));
+const Security = lazy(() => import('./Security').then((m) => ({ default: m.Security })));
+const Network = lazy(() => import('./Network').then((m) => ({ default: m.Network })));
+const Data = lazy(() => import('./Data').then((m) => ({ default: m.Data })));
+const Reports = lazy(() => import('./Reports').then((m) => ({ default: m.Reports })));
+const System = lazy(() => import('./System').then((m) => ({ default: m.System })));
 
 interface UserProfile {
   name: string;
@@ -141,6 +135,13 @@ export function HomePage({ user, onLogout }: HomePageProps) {
   const [reportsSection, setReportsSection] = useState<ReportsSection>('certified');
   const [systemSection, setSystemSection] = useState<SystemSection>('audit');
   const [overviewScenario, setOverviewScenario] = useState<ScenarioType>('baseline');
+  const [pcapSearchQuery, setPcapSearchQuery] = useState<string>('');
+
+  const handleInspectEndpoint = (query: string) => {
+    setPcapSearchQuery(query);
+    setAnalysisSection('pcap');
+    setActiveTab('analysis');
+  };
 
   const handleNavigateFromMenu = (tab: DockTab, subSectionId?: string) => {
     setActiveTab(tab);
@@ -306,14 +307,23 @@ export function HomePage({ user, onLogout }: HomePageProps) {
         </header>
 
         {/* Render Overview, Analysis, Security, Network or Sub-System Modules */}
+        <Suspense
+          fallback={
+            <div className="tab-placeholder-card">
+              <div className="tab-placeholder-inner">
+                <p>Loading module...</p>
+              </div>
+            </div>
+          }
+        >
         {activeTab === 'overview' ? (
           <Overview initialScenario={overviewScenario} />
         ) : activeTab === 'analysis' ? (
-          <Analysis initialSection={analysisSection} />
+          <Analysis initialSection={analysisSection} initialSearch={pcapSearchQuery} />
         ) : activeTab === 'security' ? (
           <Security initialSection={securitySection} />
         ) : activeTab === 'network' ? (
-          <Network initialSection={networkSection} />
+          <Network initialSection={networkSection} onInspectEndpoint={handleInspectEndpoint} />
         ) : activeTab === 'data' ? (
           <Data initialSection={dataSection} />
         ) : activeTab === 'reports' ? (
@@ -355,6 +365,7 @@ export function HomePage({ user, onLogout }: HomePageProps) {
             </div>
           </div>
         )}
+        </Suspense>
       </main>
 
       {/* Direct All Sub-Tabs Navigation Modal / Drawer */}

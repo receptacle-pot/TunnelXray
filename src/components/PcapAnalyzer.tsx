@@ -42,7 +42,11 @@ const FALLBACK_DEFAULT_STAGES: PipelineStage[] = [
   { id: 10, name: 'Report Generation', subname: 'Forensic PDF & Dossier Ready', status: 'completed', latencyMs: 6, details: 'Forensic documentation compiled and sealed.' },
 ];
 
-export function PcapAnalyzer() {
+export interface PcapAnalyzerProps {
+  initialSearch?: string;
+}
+
+export function PcapAnalyzer({ initialSearch }: PcapAnalyzerProps = {}) {
   const [summary, setSummary] = useState<ParsedPcapSummary | null>(() => pcapStore.getSummary());
   const [stages, setStages] = useState<PipelineStage[]>(summary?.stages || FALLBACK_DEFAULT_STAGES);
   const [isRunningPipeline, setIsRunningPipeline] = useState(false);
@@ -51,8 +55,14 @@ export function PcapAnalyzer() {
   const [copiedHash, setCopiedHash] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [filterProto, setFilterProto] = useState<string>('ALL');
-  const [searchEndpoint, setSearchEndpoint] = useState<string>('');
+  const [searchEndpoint, setSearchEndpoint] = useState<string>(initialSearch || '');
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (initialSearch !== undefined) {
+      setSearchEndpoint(initialSearch);
+    }
+  }, [initialSearch]);
 
   // Auto-subscribe to pcapStore and load default pcap-1.pcap if empty
   useEffect(() => {
@@ -109,7 +119,7 @@ export function PcapAnalyzer() {
       setIsRunningPipeline(true);
       const buffer = await file.arrayBuffer();
       const parsed = await parsePcap(buffer, file.name);
-      pcapStore.setSummary(parsed);
+      pcapStore.setActiveCapture(buffer, file.name, parsed);
       setSummary(parsed);
       if (parsed.dissectedPackets.length > 0) {
         setSelectedFrame(parsed.dissectedPackets[0]);

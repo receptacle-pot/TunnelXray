@@ -68,6 +68,9 @@ function authApiPlugin(): Plugin {
               }
 
               const result = await sendVerificationEmail({ to, name, code, type });
+              if (!result.success) {
+                res.statusCode = result.statusCode || 500;
+              }
               res.setHeader('Content-Type', 'application/json');
               res.end(JSON.stringify(result));
             } catch (err: any) {

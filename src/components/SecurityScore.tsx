@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   Calculator,
   ShieldCheck,
@@ -13,6 +13,7 @@ import {
   ArrowRight,
   RefreshCw
 } from 'lucide-react';
+import { usePcapSummary, deriveCaptureTelemetry } from '../utils/captureAnalytics';
 import './SecurityScore.css';
 
 interface SubScoreDimension {
@@ -121,10 +122,30 @@ const DEDUCTION_LEDGER: DeductionLedgerItem[] = [
 ];
 
 export function SecurityScore() {
+  const summary = usePcapSummary();
+  const telemetry = useMemo(() => deriveCaptureTelemetry(summary), [summary]);
   const [activeDimension, setActiveDimension] = useState<string>('crypto');
 
+  // Dynamically derive dimension scores from the active PCAP capture
+  const dynamicDimensions = useMemo(() => DIMENSIONS.map((d) => {
+    if (!summary) return d;
+    if (d.key === 'crypto') {
+      const ded = telemetry.hasIpsec ? Math.max(0, 100 - telemetry.hardenedPct) > 40 ? 6 : 2 : 12;
+      return { ...d, rawScore: Math.max(60, 100 - ded), deductions: ded };
+    }
+    if (d.key === 'protocol') {
+      const ded = Math.min(24, telemetry.droppedPackets * 2);
+      return { ...d, rawScore: Math.max(60, 100 - ded), deductions: ded };
+    }
+    if (d.key === 'traffic') {
+      const ded = telemetry.droppedPackets > 0 ? Math.min(18, 4 + telemetry.droppedPackets) : 4;
+      return { ...d, rawScore: Math.max(65, 100 - ded), deductions: ded };
+    }
+    return d;
+  }), [summary, telemetry]);
+
   // Compute composite score: Score = sum(weight * rawScore)
-  const compositeScore = DIMENSIONS.reduce((acc, dim) => acc + dim.weight * dim.rawScore, 0);
+  const compositeScore = dynamicDimensions.reduce((acc, dim) => acc + dim.weight * dim.rawScore, 0);
 
   return (
     <div className="security-score-viewport">
@@ -185,14 +206,14 @@ export function SecurityScore() {
             <span className="f-term"><span className="f-w">0.10</span>·<span className="f-sub" style={{ color: '#ffffff' }}>S_traffic</span></span>
           </div>
           <div className="formula-calc-eval">
-            Current Evaluation: {compositeScore > 0 ? `${DIMENSIONS.map(d => `(${d.weight.toFixed(2)} × ${d.rawScore.toFixed(1)})`).join(' + ')} = ${compositeScore.toFixed(2)}` : 'Awaiting packet analysis telemetry.'}
+            Current Evaluation ({telemetry.fileName}): {compositeScore > 0 ? `${dynamicDimensions.map(d => `(${d.weight.toFixed(2)} × ${d.rawScore.toFixed(1)})`).join(' + ')} = ${compositeScore.toFixed(2)}` : 'Awaiting packet analysis telemetry.'}
           </div>
         </div>
       </div>
 
       {/* ── 6 DIMENSION METRIC CARDS ── */}
       <div className="dimensions-grid">
-        {DIMENSIONS.map((dim) => {
+        {dynamicDimensions.map((dim) => {
           const weightedContribution = dim.weight * dim.rawScore;
           return (
             <div

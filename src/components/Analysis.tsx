@@ -75,9 +75,10 @@ const DOCKER_SECTIONS: DockerItem[] = [
 
 export interface AnalysisProps {
   initialSection?: AnalysisSection;
+  initialSearch?: string;
 }
 
-export function Analysis({ initialSection }: AnalysisProps = {}) {
+export function Analysis({ initialSection, initialSearch }: AnalysisProps = {}) {
   const [activeSection, setActiveSection] = useState<AnalysisSection>(initialSection || 'pcap');
 
   useEffect(() => {
@@ -135,7 +136,7 @@ export function Analysis({ initialSection }: AnalysisProps = {}) {
 
       {/* ── RIGHT MAIN VIEWPORT ── */}
       <div className="analysis-main-viewport">
-        {activeSection === 'pcap' && <PcapAnalyzer />}
+        {activeSection === 'pcap' && <PcapAnalyzer initialSearch={initialSearch} />}
         {activeSection === 'ipsec' && <IpsecAnalysis />}
         {activeSection === 'ike' && <IkeSessions />}
         {activeSection === 'crypto' && <CryptoAnalysis />}

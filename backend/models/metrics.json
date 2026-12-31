@@ -1,0 +1,137 @@
+{
+  "modelVersion": "RF-IsoForest-v2.4-local",
+  "datasetSamples": 1500,
+  "trainSamples": 1125,
+  "testSamples": 375,
+  "classes": [
+    "Bulk-Transfer",
+    "Interactive-Web",
+    "Automated-Sync",
+    "Streaming",
+    "VoIP"
+  ],
+  "featureNames": [
+    "iat_mean_ms",
+    "iat_var_ms",
+    "iat_skew",
+    "iat_kurtosis",
+    "pkt_len_mean",
+    "pkt_len_std",
+    "pkt_len_skew",
+    "pkt_len_max",
+    "pkt_len_min",
+    "fwd_rev_pkt_ratio",
+    "fwd_rev_byte_ratio",
+    "burst_duration_ms",
+    "pkts_per_burst",
+    "pkt_len_entropy",
+    "iat_entropy",
+    "lag1_autocorr",
+    "subflow_pkt_density",
+    "flow_duration_s"
+  ],
+  "accuracy": 1.0,
+  "macroF1": 1.0,
+  "confusionMatrix": [
+    [
+      75,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      75,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      75,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      75,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      75
+    ]
+  ],
+  "featureImportances": {
+    "pkt_len_std": 0.1059,
+    "iat_mean_ms": 0.1031,
+    "fwd_rev_pkt_ratio": 0.0963,
+    "iat_var_ms": 0.0909,
+    "pkt_len_skew": 0.0895,
+    "burst_duration_ms": 0.0859,
+    "iat_skew": 0.0728,
+    "fwd_rev_byte_ratio": 0.0725,
+    "flow_duration_s": 0.051,
+    "subflow_pkt_density": 0.0497,
+    "pkts_per_burst": 0.0476,
+    "pkt_len_min": 0.0463,
+    "pkt_len_max": 0.0373,
+    "pkt_len_mean": 0.035,
+    "iat_kurtosis": 0.0101,
+    "iat_entropy": 0.0038,
+    "lag1_autocorr": 0.0021,
+    "pkt_len_entropy": 0.0002
+  },
+  "classificationReport": {
+    "Automated-Sync": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 75.0
+    },
+    "Bulk-Transfer": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 75.0
+    },
+    "Interactive-Web": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 75.0
+    },
+    "Streaming": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 75.0
+    },
+    "VoIP": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 75.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 375.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 375.0
+    }
+  }
+}

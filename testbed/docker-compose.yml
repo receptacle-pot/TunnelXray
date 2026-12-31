@@ -1,0 +1,51 @@
+services:
+  gateway-a:
+    image: alpine:3.20
+    container_name: tunnelxray-gw-a
+    cap_add:
+      - NET_ADMIN
+    networks:
+      wan:
+        ipv4_address: 172.30.0.10
+      lan-a:
+        ipv4_address: 10.10.1.1
+    volumes:
+      - ./strongswan/gw-a-ipsec.conf:/etc/ipsec.conf:ro
+      - ./captures:/captures
+    command: >
+      sh -c "apk add --no-cache strongswan tcpdump iproute2 iperf3 &&
+             ipsec start --nofork"
+
+  gateway-b:
+    image: alpine:3.20
+    container_name: tunnelxray-gw-b
+    cap_add:
+      - NET_ADMIN
+    networks:
+      wan:
+        ipv4_address: 172.30.0.20
+      lan-b:
+        ipv4_address: 10.10.2.1
+    volumes:
+      - ./strongswan/gw-b-ipsec.conf:/etc/ipsec.conf:ro
+      - ./captures:/captures
+    command: >
+      sh -c "apk add --no-cache strongswan tcpdump iproute2 iperf3 &&
+             ipsec start --nofork"
+
+networks:
+  wan:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+  lan-a:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.1.0/24
+  lan-b:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.2.0/24

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   FlaskConical,
   Play,
@@ -17,6 +17,7 @@ import {
   Terminal,
   Cpu
 } from 'lucide-react';
+import { usePcapSummary, deriveCaptureTelemetry } from '../utils/captureAnalytics';
 import './Testbed.css';
 
 type PresetType = 'clean_gcm' | 'insecure_3des' | 'replay_attack';
@@ -82,8 +83,10 @@ const PRESETS: Record<PresetType, TestbedPreset> = {
 };
 
 export function Testbed() {
+  const summary = usePcapSummary();
+  const telemetry = useMemo(() => deriveCaptureTelemetry(summary), [summary]);
   const [selectedPreset, setSelectedPreset] = useState<PresetType>('clean_gcm');
-  const [packetCount, setPacketCount] = useState<number>(2500);
+  const [packetCount, setPacketCount] = useState<number>(summary?.packetCountNum || 2500);
   const [burstRateMbps, setBurstRateMbps] = useState<number>(1000);
   const [injectFragments, setInjectFragments] = useState<boolean>(false);
   const [isGenerating, setIsGenerating] = useState<boolean>(false);
@@ -91,6 +94,7 @@ export function Testbed() {
   const [generatedFrames, setGeneratedFrames] = useState<SyntheticFrame[]>([]);
 
   const preset = PRESETS[selectedPreset];
+  void telemetry;
 
   const handleGenerate = () => {
     setIsGenerating(true);

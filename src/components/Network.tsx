@@ -42,9 +42,10 @@ const NETWORK_DOCKER_SECTIONS: NetworkDockerItem[] = [
 
 export interface NetworkProps {
   initialSection?: NetworkSection;
+  onInspectEndpoint?: (query: string) => void;
 }
 
-export function Network({ initialSection }: NetworkProps = {}) {
+export function Network({ initialSection, onInspectEndpoint }: NetworkProps = {}) {
   const [activeSection, setActiveSection] = useState<NetworkSection>(initialSection || 'topology');
 
   useEffect(() => {
@@ -98,7 +99,7 @@ export function Network({ initialSection }: NetworkProps = {}) {
 
       {/* ── MAIN CONTENT VIEWPORT ── */}
       <main className="network-main-viewport">
-        {activeSection === 'topology' && <NetworkVisualization />}
+        {activeSection === 'topology' && <NetworkVisualization onInspectEndpoint={onInspectEndpoint} />}
         {activeSection === 'testbed' && <Testbed />}
         {activeSection === 'comparison' && <Comparison />}
       </main>

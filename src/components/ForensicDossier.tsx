@@ -111,37 +111,70 @@ export function ForensicDossier() {
     setTimeout(() => setCopiedSha(null), 2000);
   };
 
-  const handleDownloadBundle = (type: string) => {
-    setPackageStatus(`Building ${type} forensic bundle...`);
-    setTimeout(() => {
-      setPackageStatus(`✔ ${type} exported successfully.`);
-      
-      const forensicManifest = {
+  const handleDownloadBundle = async (type: 'STIX-2.1' | 'GZIP-BUNDLE') => {
+    setPackageStatus(`Building ${type === 'GZIP-BUNDLE' ? 'gzip-compressed evidence bundle' : 'STIX 2.1 JSON bundle'}...`);
+
+    try {
+      const baseManifest = {
         bundleType: type,
         exportedAt: new Date().toISOString(),
         targetCapture: summary?.fileName || 'pcap-1.pcap',
         rootSha256Digest: summary?.sha256 || '',
         totalCapturedEvents: forensicEvents.length,
         events: forensicEvents,
-        notarization: {
-          rfc3161Timestamp: new Date().toISOString(),
-          tsaAuthority: "TunnelXray Certified Evidence Engine",
-          digestProof: summary?.sha256 || ''
-        }
       };
 
-      const blob = new Blob([JSON.stringify(forensicManifest, null, 2)], { type: 'application/json' });
+      const rawJson = JSON.stringify(baseManifest, null, 2);
+      const rawBytes = new TextEncoder().encode(rawJson);
+      const digestBuf = await crypto.subtle.digest('SHA-256', rawBytes);
+      const manifestSha256 = Array.from(new Uint8Array(digestBuf))
+        .map((b) => b.toString(16).padStart(2, '0'))
+        .join('');
+
+      const forensicManifest = {
+        ...baseManifest,
+        integrity: {
+          algorithm: 'SHA-256',
+          manifestDigest: manifestSha256,
+          computedBy: 'Web Crypto API (SubtleCrypto)',
+        },
+      };
+
+      const finalJson = JSON.stringify(forensicManifest, null, 2);
+      const finalBytes = new TextEncoder().encode(finalJson);
+      const dateStamp = new Date().toISOString().slice(0, 10);
+
+      let blob: Blob;
+      let downloadName: string;
+
+      if (type === 'GZIP-BUNDLE' && typeof CompressionStream !== 'undefined') {
+        const cs = new CompressionStream('gzip');
+        const writer = cs.writable.getWriter();
+        writer.write(finalBytes);
+        writer.close();
+        const compressedBuf = await new Response(cs.readable).arrayBuffer();
+        blob = new Blob([compressedBuf], { type: 'application/gzip' });
+        downloadName = `TunnelXray-Forensic-Evidence-${dateStamp}.json.gz`;
+      } else {
+        blob = new Blob([finalJson], { type: 'application/json' });
+        downloadName = `TunnelXray-Forensic-Evidence-${type.toLowerCase()}-${dateStamp}.json`;
+      }
+
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `TunnelXray-Forensic-Evidence-${type.toLowerCase()}-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = downloadName;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
 
-      setTimeout(() => setPackageStatus(null), 3500);
-    }, 1200);
+      setPackageStatus(`✔ Exported ${downloadName} (SHA-256: ${manifestSha256.slice(0, 16)}...).`);
+    } catch (err) {
+      setPackageStatus(`⚠ Failed to generate bundle: ${err instanceof Error ? err.message : 'unknown error'}`);
+    } finally {
+      setTimeout(() => setPackageStatus(null), 4500);
+    }
   };
 
   return (
@@ -170,10 +203,10 @@ export function ForensicDossier() {
           <button
             type="button"
             className="forensic-dl-btn primary"
-            onClick={() => handleDownloadBundle('TAR-GZ-BUNDLE')}
+            onClick={() => handleDownloadBundle('GZIP-BUNDLE')}
           >
             <Archive size={13} />
-            <span>Download Evidence Bundle</span>
+            <span>Download Evidence Bundle (.json.gz)</span>
           </button>
         </div>
       </div>

@@ -7,6 +7,8 @@ type Listener = (summary: ParsedPcapSummary | null) => void;
 
 class PcapStore {
   private currentSummary: ParsedPcapSummary | null = null;
+  private currentBuffer: ArrayBuffer | null = null;
+  private currentFileName: string | null = null;
   private listeners: Set<Listener> = new Set();
   private isAutoLoading = false;
 
@@ -45,6 +47,12 @@ class PcapStore {
     this.notify();
   }
 
+  setActiveCapture(buffer: ArrayBuffer, fileName: string, summary: ParsedPcapSummary) {
+    this.currentBuffer = buffer;
+    this.currentFileName = fileName;
+    this.setSummary(summary);
+  }
+
   subscribe(listener: Listener): () => void {
     this.listeners.add(listener);
     listener(this.currentSummary);
@@ -59,17 +67,23 @@ class PcapStore {
     }
   }
 
-  // Force re-analysis of the active capture or reload default
+  // Force re-analysis of the active capture (preserves custom uploaded file) or reload default
   async reanalyzeActiveCapture(): Promise<ParsedPcapSummary | null> {
     this.isAutoLoading = false;
     try {
+      if (this.currentBuffer && this.currentFileName) {
+        const parsed = await parsePcap(this.currentBuffer, this.currentFileName);
+        this.setSummary(parsed);
+        return parsed;
+      }
+
       const response = await fetch('/pcap-1.pcap?t=' + Date.now());
       if (!response.ok) {
         throw new Error(`Failed to fetch /pcap-1.pcap: ${response.statusText}`);
       }
       const buffer = await response.arrayBuffer();
       const parsed = await parsePcap(buffer, 'pcap-1.pcap');
-      this.setSummary(parsed);
+      this.setActiveCapture(buffer, 'pcap-1.pcap', parsed);
       return parsed;
     } catch (err) {
       console.warn('Re-analysis notice:', err);
@@ -93,13 +107,13 @@ class PcapStore {
       }
       const buffer = await response.arrayBuffer();
       const parsed = await parsePcap(buffer, 'pcap-1.pcap');
-      this.setSummary(parsed);
-      this.isAutoLoading = false;
+      this.setActiveCapture(buffer, 'pcap-1.pcap', parsed);
       return parsed;
     } catch (err) {
       console.warn('Auto-loading default /pcap-1.pcap notice:', err);
-      this.isAutoLoading = false;
       return null;
+    } finally {
+      this.isAutoLoading = false;
     }
   }
 }

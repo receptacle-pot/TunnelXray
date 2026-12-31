@@ -48,15 +48,40 @@ function getSmtpConfig() {
   return { user, pass, host, port, secure, from, isConfigured };
 }
 
+function escapeHtml(input) {
+  return String(input)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const CODE_RE = /^\d{6}$/;
+
 async function sendVerificationEmail({ to, name, code, type = 'verification' }) {
+  const trimmedTo = String(to || '').trim();
+  const trimmedCode = String(code || '').trim();
+  if (!EMAIL_RE.test(trimmedTo)) {
+    return { success: false, delivered: false, statusCode: 400, error: 'Invalid recipient email address.' };
+  }
+  if (!CODE_RE.test(trimmedCode)) {
+    return { success: false, delivered: false, statusCode: 400, error: 'Verification code must be a 6-digit numeric string.' };
+  }
+
   const config = getSmtpConfig();
   if (!config.isConfigured) {
     return {
       success: false,
       delivered: false,
+      statusCode: 503,
       error: 'SMTP credentials not configured in production environment variables.',
     };
   }
+
+  const safeCode = escapeHtml(trimmedCode);
+  const safeName = name ? escapeHtml(String(name).trim().slice(0, 100)) : '';
 
   const transporter = nodemailer.createTransport({
     host: config.host,
@@ -70,8 +95,8 @@ async function sendVerificationEmail({ to, name, code, type = 'verification' }) 
 
   const isReset = type === 'password_reset';
   const subject = isReset
-    ? `TunnelXray - Password Reset Security Code [${code}]`
-    : `TunnelXray - Verify Your Account [${code}]`;
+    ? `TunnelXray - Password Reset Security Code [${safeCode}]`
+    : `TunnelXray - Verify Your Account [${safeCode}]`;
 
   const html = `<!DOCTYPE html>
 <html>
@@ -97,14 +122,14 @@ async function sendVerificationEmail({ to, name, code, type = 'verification' }) 
       <div class="logo-title">TunnelXray SOC</div>
     </div>
     <h1>${isReset ? 'Password Reset Verification' : 'Verify Your Email Address'}</h1>
-    <p>Hello${name ? ` ${name}` : ''},</p>
+    <p>Hello${safeName ? ` ${safeName}` : ''},</p>
     <p>${
       isReset
         ? 'We received a request to reset the password for your TunnelXray account. Enter the verification code below to authorize the password change:'
         : 'Welcome to TunnelXray SOC. To activate your account, please enter the single-use 6-digit cryptographic verification code below:'
     }</p>
     <div class="code-box">
-      <div class="code-val">${code}</div>
+      <div class="code-val">${safeCode}</div>
       <div class="expiry-note">This code will expire in 10 minutes.</div>
     </div>
     <p>If you did not initiate this request, no action is required.</p>
@@ -120,9 +145,9 @@ async function sendVerificationEmail({ to, name, code, type = 'verification' }) 
 
   const info = await transporter.sendMail({
     from: config.from,
-    to,
+    to: trimmedTo,
     subject,
-    text: `Your verification code is: ${code}. It expires in 10 minutes.`,
+    text: `Your verification code is: ${safeCode}. It expires in 10 minutes.`,
     html,
   });
 
@@ -153,6 +178,22 @@ const MIME_TYPES = {
 
 const server = http.createServer(async (req, res) => {
   const urlPath = req.url ? req.url.split('?')[0] : '/';
+
+  // API: OAuth configuration status (parity with vite.config.ts and api/auth/oauth/config.js)
+  if (urlPath === '/api/auth/oauth/config' && req.method === 'GET') {
+    const googleConfigured = Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
+    const githubConfigured = Boolean(process.env.GITHUB_CLIENT_ID && process.env.GITHUB_CLIENT_SECRET);
+    res.setHeader('Content-Type', 'application/json');
+    res.end(
+      JSON.stringify({
+        googleConfigured,
+        githubConfigured,
+        googleClientId: googleConfigured ? process.env.GOOGLE_CLIENT_ID : null,
+        githubClientId: githubConfigured ? process.env.GITHUB_CLIENT_ID : null,
+      })
+    );
+    return;
+  }
 
   // API: SMTP status check
   if (urlPath === '/api/auth/smtp-status' && req.method === 'GET') {
@@ -186,6 +227,9 @@ const server = http.createServer(async (req, res) => {
         }
 
         const result = await sendVerificationEmail({ to, name, code, type });
+        if (!result.success) {
+          res.statusCode = result.statusCode || 500;
+        }
         res.setHeader('Content-Type', 'application/json');
         res.end(JSON.stringify(result));
       } catch (err) {

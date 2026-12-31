@@ -1,5 +1,17 @@
 import nodemailer from 'nodemailer';
 
+function escapeHtml(input) {
+  return String(input)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const CODE_RE = /^\d{6}$/;
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method Not Allowed' });
@@ -10,6 +22,15 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Missing "to" or "code" parameter' });
   }
 
+  const trimmedTo = String(to).trim();
+  const trimmedCode = String(code).trim();
+  if (!EMAIL_RE.test(trimmedTo)) {
+    return res.status(400).json({ error: 'Invalid recipient email address.' });
+  }
+  if (!CODE_RE.test(trimmedCode)) {
+    return res.status(400).json({ error: 'Verification code must be a 6-digit numeric string.' });
+  }
+
   const user = process.env.SMTP_USER;
   const pass = process.env.SMTP_PASS;
   const host = process.env.SMTP_HOST || 'smtp.gmail.com';
@@ -18,12 +39,15 @@ export default async function handler(req, res) {
   const from = process.env.SMTP_FROM || (user ? `TunnelXray Security <${user}>` : 'TunnelXray Security <no-reply@tunnelxray.io>');
 
   if (!user || !pass) {
-    return res.status(500).json({
+    return res.status(503).json({
       success: false,
       delivered: false,
       error: 'SMTP credentials not configured in environment variables.',
     });
   }
+
+  const safeCode = escapeHtml(trimmedCode);
+  const safeName = name ? escapeHtml(String(name).trim().slice(0, 100)) : '';
 
   try {
     const transporter = nodemailer.createTransport({
@@ -35,8 +59,8 @@ export default async function handler(req, res) {
 
     const isReset = type === 'password_reset';
     const subject = isReset
-      ? `TunnelXray - Password Reset Security Code [${code}]`
-      : `TunnelXray - Verify Your Account [${code}]`;
+      ? `TunnelXray - Password Reset Security Code [${safeCode}]`
+      : `TunnelXray - Verify Your Account [${safeCode}]`;
 
     const html = `<!DOCTYPE html>
 <html>
@@ -62,14 +86,14 @@ export default async function handler(req, res) {
       <div class="logo-title">TunnelXray SOC</div>
     </div>
     <h1>${isReset ? 'Password Reset Verification' : 'Verify Your Email Address'}</h1>
-    <p>Hello${name ? ` ${name}` : ''},</p>
+    <p>Hello${safeName ? ` ${safeName}` : ''},</p>
     <p>${
       isReset
         ? 'We received a request to reset the password for your TunnelXray account. Enter the verification code below to authorize the password change:'
         : 'Welcome to TunnelXray SOC. To activate your account, please enter the single-use 6-digit cryptographic verification code below:'
     }</p>
     <div class="code-box">
-      <div class="code-val">${code}</div>
+      <div class="code-val">${safeCode}</div>
       <div class="expiry-note">This code will expire in 10 minutes.</div>
     </div>
     <p>If you did not initiate this request, no action is required.</p>
@@ -85,9 +109,9 @@ export default async function handler(req, res) {
 
     const info = await transporter.sendMail({
       from,
-      to,
+      to: trimmedTo,
       subject,
-      text: `Your verification code is: ${code}. It expires in 10 minutes.`,
+      text: `Your verification code is: ${safeCode}. It expires in 10 minutes.`,
       html,
     });
 

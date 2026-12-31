@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Sliders,
   Mail,
@@ -16,9 +16,13 @@ import {
   KeyRound,
   RefreshCw
 } from 'lucide-react';
+import { usePcapSummary } from '../utils/captureAnalytics';
 import './PlatformSettings.css';
 
+const SETTINGS_STORAGE_KEY = 'tunnelxray_platform_settings';
+
 export function PlatformSettings() {
+  const summary = usePcapSummary();
   // 1. Scoring Weights
   const [weights, setWeights] = useState({
     cryptoStrength: 35,
@@ -26,6 +30,24 @@ export function PlatformSettings() {
     protocolFreshness: 20,
     keyExchange: 20
   });
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(SETTINGS_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.weights) setWeights(parsed.weights);
+        if (parsed.minDhGroup) setMinDhGroup(parsed.minDhGroup);
+        if (typeof parsed.entropyFloor === 'number') setEntropyFloor(parsed.entropyFloor);
+        if (typeof parsed.replayTolerance === 'number') setReplayTolerance(parsed.replayTolerance);
+        if (typeof parsed.saLifetime === 'number') setSaLifetime(parsed.saLifetime);
+        if (typeof parsed.strictDeprecation === 'boolean') setStrictDeprecation(parsed.strictDeprecation);
+      }
+    } catch {
+      // ignore invalid saved settings
+    }
+  }, []);
+  void summary;
 
   // 2. Policy Thresholds
   const [minDhGroup, setMinDhGroup] = useState<string>('31');
@@ -80,7 +102,22 @@ export function PlatformSettings() {
   };
 
   const handleSaveSettings = () => {
-    setSaveNotice('✔ Platform Settings & Engine Preferences committed successfully.');
+    try {
+      localStorage.setItem(
+        SETTINGS_STORAGE_KEY,
+        JSON.stringify({
+          weights,
+          minDhGroup,
+          entropyFloor,
+          replayTolerance,
+          saLifetime,
+          strictDeprecation,
+        })
+      );
+    } catch {
+      // ignore quota error
+    }
+    setSaveNotice('✔ Platform Settings & Engine Preferences saved locally.');
     setTimeout(() => setSaveNotice(null), 3500);
   };
 

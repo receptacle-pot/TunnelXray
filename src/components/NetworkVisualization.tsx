@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   Network,
   Radio,
@@ -18,6 +18,7 @@ import {
   Cpu,
   Sliders
 } from 'lucide-react';
+import { usePcapSummary, deriveCaptureTelemetry } from '../utils/captureAnalytics';
 import './NetworkVisualization.css';
 
 interface GatewayNode {
@@ -209,15 +210,42 @@ const TUNNEL_LINKS: TunnelLink[] = [
   }
 ];
 
-export function NetworkVisualization() {
+export interface NetworkVisualizationProps {
+  onInspectEndpoint?: (query: string) => void;
+}
+
+export function NetworkVisualization({ onInspectEndpoint }: NetworkVisualizationProps = {}) {
+  const summary = usePcapSummary();
+  const telemetry = useMemo(() => deriveCaptureTelemetry(summary), [summary]);
   const [selectedNodeId, setSelectedNodeId] = useState<string>('GW-CORE');
   const [selectedLinkId, setSelectedLinkId] = useState<string>('T-01');
   const [healthFilter, setHealthFilter] = useState<string>('ALL');
 
-  const selectedNode = GATEWAY_NODES.find(n => n.id === selectedNodeId);
-  const selectedLink = TUNNEL_LINKS.find(l => l.id === selectedLinkId);
+  const dynamicNodes = useMemo(() => GATEWAY_NODES.map((node, idx) => {
+    const liveEndpoint = telemetry.topEndpoints[idx];
+    if (!summary || !liveEndpoint) return node;
+    return {
+      ...node,
+      ip: liveEndpoint.endpoint,
+      health: telemetry.isReplayRisk && idx === 0 ? ('DEGRADED' as const) : node.health,
+    };
+  }), [summary, telemetry]);
 
-  const filteredLinks = TUNNEL_LINKS.filter(link => {
+  const dynamicLinks = useMemo(() => TUNNEL_LINKS.map((link, idx) => {
+    if (!summary) return link;
+    const liveSpi = telemetry.uniqueSpis[idx] || telemetry.primarySpi;
+    return {
+      ...link,
+      cryptoHealth: idx === 0 ? telemetry.cryptoHealth : link.cryptoHealth,
+      inboundSpi: liveSpi !== '0x00000000' ? liveSpi : link.inboundSpi,
+      status: telemetry.isReplayRisk && idx === 0 ? ('DEGRADED' as const) : link.status,
+    };
+  }), [summary, telemetry]);
+
+  const selectedNode = dynamicNodes.find(n => n.id === selectedNodeId);
+  const selectedLink = dynamicLinks.find(l => l.id === selectedLinkId);
+
+  const filteredLinks = dynamicLinks.filter(link => {
     if (healthFilter === 'ALL') return true;
     if (healthFilter === 'AEAD') return link.cryptoHealth === 'AEAD';
     if (healthFilter === 'CBC') return link.cryptoHealth === 'CBC';
@@ -293,7 +321,7 @@ export function NetworkVisualization() {
         <div className="canvas-header-bar">
           <div className="ch-left">
             <Globe size={16} className="text-sky-400" />
-            <span>Live Mesh Canvas: {GATEWAY_NODES.length} Nodes • {TUNNEL_LINKS.length} Encrypted Channels</span>
+            <span>Live Mesh Canvas: {dynamicNodes.length} Nodes • {dynamicLinks.length} Encrypted Channels ({telemetry.fileName})</span>
           </div>
           <span className="ch-right">Click any Node or Link to inspect telemetry</span>
         </div>
@@ -324,8 +352,8 @@ export function NetworkVisualization() {
 
             {/* TUNNEL LINKS */}
             {filteredLinks.map(link => {
-              const srcNode = GATEWAY_NODES.find(n => n.id === link.source);
-              const tgtNode = GATEWAY_NODES.find(n => n.id === link.target);
+              const srcNode = dynamicNodes.find(n => n.id === link.source);
+              const tgtNode = dynamicNodes.find(n => n.id === link.target);
               if (!srcNode || !tgtNode) return null;
 
               const isSelected = selectedLinkId === link.id;
@@ -404,7 +432,7 @@ export function NetworkVisualization() {
             })}
 
             {/* GATEWAY NODES */}
-            {GATEWAY_NODES.map(node => {
+            {dynamicNodes.map(node => {
               const isSelected = selectedNodeId === node.id;
               const isCore = node.type === 'CORE_GATEWAY';
               const isTop = node.labelPosition === 'top';
@@ -467,7 +495,7 @@ export function NetworkVisualization() {
                 </g>
               );
             })}
-            {GATEWAY_NODES.length === 0 && (
+            {dynamicNodes.length === 0 && (
               <text x="480" y="240" fill="#64748b" textAnchor="middle" fontSize="13">
                 No network gateway nodes or active tunnels loaded.
               </text>
@@ -524,6 +552,20 @@ export function NetworkVisualization() {
                   <span className="val text-sky-400">{selectedNode.type.replace('_', ' ')}</span>
                 </div>
               </div>
+
+              {onInspectEndpoint && (
+                <div style={{ marginTop: '0.85rem' }}>
+                  <button
+                    type="button"
+                    className="filter-btn active"
+                    onClick={() => onInspectEndpoint(selectedNode.ip)}
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}
+                  >
+                    <span>Inspect {selectedNode.ip} in PCAP Analyzer</span>
+                    <ArrowRight size={13} />
+                  </button>
+                </div>
+              )}
             </>
           ) : (
             <div style={{ padding: '2.5rem', textAlign: 'center', color: '#64748b' }}>

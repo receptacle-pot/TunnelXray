@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   ShieldAlert,
   Search,
@@ -13,6 +13,7 @@ import {
   Eye,
   SlidersHorizontal
 } from 'lucide-react';
+import { usePcapSummary, deriveCaptureTelemetry } from '../utils/captureAnalytics';
 import './Findings.css';
 
 export type FindingSeverity = 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW' | 'INFO';
@@ -95,17 +96,55 @@ interface FindingsProps {
 }
 
 export function Findings({ onSelectFinding }: FindingsProps) {
-  const [findings, setFindings] = useState<SecurityFinding[]>(INITIAL_FINDINGS);
+  const summary = usePcapSummary();
+  const telemetry = useMemo(() => deriveCaptureTelemetry(summary), [summary]);
+  const [statusOverrides, setStatusOverrides] = useState<Record<string, FindingStatus>>({});
   const [searchTerm, setSearchTerm] = useState('');
   const [severityFilter, setSeverityFilter] = useState<string>('ALL');
   const [categoryFilter, setCategoryFilter] = useState<string>('ALL');
   const [statusFilter, setStatusFilter] = useState<string>('ALL');
 
+  const findings = useMemo<SecurityFinding[]>(() => {
+    const base = INITIAL_FINDINGS.map((f) => {
+      let updated: SecurityFinding = { ...f };
+      if (summary) {
+        if (f.id === 'FND-01') {
+          updated = {
+            ...updated,
+            affectedTarget: `${telemetry.primarySrc} (${telemetry.fileName})`,
+            status: telemetry.hasIpsec ? 'RESOLVED' : 'OPEN',
+            severity: telemetry.hasIpsec ? 'INFO' : 'MEDIUM',
+            description: telemetry.hasIpsec
+              ? `Encrypted IPsec frames (${telemetry.ipsecPercentage}%) observed across ${telemetry.packetCountFormatted} packets in ${telemetry.fileName}.`
+              : `No ESP/IKE/AH frames detected across ${telemetry.packetCountFormatted} packets in ${telemetry.fileName}. Verify tunnel encapsulation.`,
+          };
+        } else if (f.id === 'FND-03') {
+          updated = {
+            ...updated,
+            affectedTarget: `Wireline Capture Stream (${telemetry.fileName}, ${telemetry.packetCountFormatted} frames)`,
+            status: telemetry.droppedPackets > 0 ? 'OPEN' : 'RESOLVED',
+            severity: telemetry.droppedPackets > 5 ? 'HIGH' : telemetry.droppedPackets > 0 ? 'MEDIUM' : 'INFO',
+            cvss: telemetry.droppedPackets > 5 ? 6.5 : telemetry.droppedPackets > 0 ? 4.3 : 0.0,
+            description: `Evaluated ${telemetry.packetCountFormatted} frames: ${telemetry.droppedPackets} potential duplicate/retransmitted sequence event(s) recorded.`,
+          };
+        }
+      }
+      if (statusOverrides[f.id]) {
+        updated.status = statusOverrides[f.id];
+      }
+      return updated;
+    });
+    return base;
+  }, [summary, telemetry, statusOverrides]);
+
+  useEffect(() => {
+    // Reset manual status overrides when switching to a brand new capture file
+    setStatusOverrides({});
+  }, [summary?.sha256]);
+
   // Toggle Status
   const handleToggleStatus = (id: string, newStatus: FindingStatus) => {
-    setFindings(prev =>
-      prev.map(f => (f.id === id ? { ...f, status: newStatus } : f))
-    );
+    setStatusOverrides((prev) => ({ ...prev, [id]: newStatus }));
   };
 
   // Filtered List
