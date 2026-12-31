@@ -679,3 +679,172 @@ html[data-theme="light"] .home-main-content button.forensic-dl-btn.primary svg {
   color: #ffffff !important;
   stroke: #ffffff !important;
 }
+
+/* 12. UNIVERSAL LIGHT-MODE FIX FOR RADAR CHARTS, SCORE METERS, PROGRESS BARS, BITMASKS & ALL ICONS */
+
+/* 12a. Overview Score Meter Circular Gauge */
+html[data-theme="light"] .score-meter-svg path:first-of-type {
+  stroke: rgba(15, 23, 42, 0.14) !important;
+}
+html[data-theme="light"] .score-meter-svg path:not(:first-of-type) {
+  stroke: #0f172a !important;
+}
+
+/* 12b. Overview 6-Dimensional Radar Chart ("Current Posture Topology") */
+html[data-theme="light"] .radar-svg polygon[fill="none"],
+html[data-theme="light"] .radar-svg circle[fill="none"] {
+  fill: none !important;
+  stroke: rgba(15, 23, 42, 0.2) !important;
+}
+html[data-theme="light"] .radar-svg line {
+  stroke: rgba(15, 23, 42, 0.2) !important;
+}
+html[data-theme="light"] .radar-svg .radar-polygon-active {
+  fill: rgba(15, 23, 42, 0.14) !important;
+  stroke: #0f172a !important;
+  stroke-width: 2.2 !important;
+}
+html[data-theme="light"] .radar-svg circle:not([fill="none"]) {
+  fill: #0f172a !important;
+  stroke: #ffffff !important;
+  stroke-width: 1.8 !important;
+}
+html[data-theme="light"] .radar-svg text,
+html[data-theme="light"] .radar-axis-text {
+  fill: #0f172a !important;
+}
+
+/* 12c. ALL Progress, Dimension, Feature, Score, RF, Drift, Retrain & Buffer Bars */
+html[data-theme="light"] .dim-bar-track,
+html[data-theme="light"] .corr-bar-track,
+html[data-theme="light"] .class-meter-track,
+html[data-theme="light"] .feature-bar-wrap,
+html[data-theme="light"] .feature-track,
+html[data-theme="light"] .retrain-bar-track,
+html[data-theme="light"] .drift-bar-track,
+html[data-theme="light"] .dim-progress-track,
+html[data-theme="light"] .rf-progress-track,
+html[data-theme="light"] .score-progress-track,
+html[data-theme="light"] .buffer-bar-track,
+html[data-theme="light"] .progress-track,
+html[data-theme="light"] .bar-track {
+  background: #e2e8f0 !important;
+  background-color: #e2e8f0 !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+html[data-theme="light"] .dim-bar-fill,
+html[data-theme="light"] .corr-bar-fill,
+html[data-theme="light"] .score-progress-fill,
+html[data-theme="light"] .score-progress-fill.green,
+html[data-theme="light"] .score-progress-fill.amber,
+html[data-theme="light"] .class-meter-fill,
+html[data-theme="light"] .feature-bar-fill,
+html[data-theme="light"] .retrain-bar-fill,
+html[data-theme="light"] .drift-bar-fill,
+html[data-theme="light"] .dim-progress-fill,
+html[data-theme="light"] .rf-progress-fill,
+html[data-theme="light"] .buffer-bar-fill,
+html[data-theme="light"] .progress-fill,
+html[data-theme="light"] .bar-fill,
+html[data-theme="light"] .dist-bar,
+html[data-theme="light"] .hist-bar {
+  background: #0f172a !important;
+  background-color: #0f172a !important;
+}
+
+/* Keep red alert bars crisp red */
+html[data-theme="light"] .score-progress-fill.red,
+html[data-theme="light"] .dim-bar-fill.danger,
+html[data-theme="light"] .dim-bar-fill.critical {
+  background: #dc2626 !important;
+  background-color: #dc2626 !important;
+}
+
+/* Range sliders */
+html[data-theme="light"] input[type="range"] {
+  accent-color: #0f172a !important;
+}
+
+/* 12d. Sequence Continuity SVG & Bitmask cells (IPsec Analysis / Overview) */
+html[data-theme="light"] .continuity-svg path,
+html[data-theme="light"] .continuity-svg polyline {
+  stroke: #0f172a !important;
+}
+html[data-theme="light"] .continuity-svg line {
+  stroke: rgba(15, 23, 42, 0.2) !important;
+}
+html[data-theme="light"] .continuity-svg circle {
+  fill: #0f172a !important;
+}
+html[data-theme="light"] .bitmask-cell.seen,
+html[data-theme="light"] .replay-bit.active,
+html[data-theme="light"] .replay-bit.valid {
+  background: #0f172a !important;
+  color: #ffffff !important;
+}
+html[data-theme="light"] .bitmask-cell.empty,
+html[data-theme="light"] .replay-bit.empty {
+  background: #e2e8f0 !important;
+}
+
+/* 12e. ALL Lucide SVG Icons across EVERY tab, header, card, badge, and docker */
+html[data-theme="light"] .home-main-content svg.lucide,
+html[data-theme="light"] .home-main-content svg.lucide *,
+html[data-theme="light"] .top-brand-bar svg.lucide,
+html[data-theme="light"] .top-brand-bar svg.lucide *,
+html[data-theme="light"] .top-user-bar svg.lucide,
+html[data-theme="light"] .top-user-bar svg.lucide *,
+html[data-theme="light"] .login-glass-card svg.lucide,
+html[data-theme="light"] .login-glass-card svg.lucide * {
+  stroke: #0f172a !important;
+  color: #0f172a !important;
+}
+
+/* Keep critical/alert icons crisp red */
+html[data-theme="light"] .home-main-content .text-red-400,
+html[data-theme="light"] .home-main-content .text-red-400 *,
+html[data-theme="light"] .home-main-content .text-red-500,
+html[data-theme="light"] .home-main-content .text-red-500 *,
+html[data-theme="light"] .home-main-content .alert-banner-icon,
+html[data-theme="light"] .home-main-content .alert-banner-icon * {
+  stroke: #dc2626 !important;
+  color: #dc2626 !important;
+}
+
+/* Re-protect pure-white icons inside ALL dark / active buttons & badges */
+html[data-theme="light"] .home-main-content .run-audit-btn svg.lucide,
+html[data-theme="light"] .home-main-content .run-audit-btn svg.lucide *,
+html[data-theme="light"] .home-main-content .docker-nav-item.active svg.lucide,
+html[data-theme="light"] .home-main-content .docker-nav-item.active svg.lucide *,
+html[data-theme="light"] .home-main-content .sec-docker-nav-item.active svg.lucide,
+html[data-theme="light"] .home-main-content .sec-docker-nav-item.active svg.lucide *,
+html[data-theme="light"] .home-main-content .security-docker-nav-item.active svg.lucide,
+html[data-theme="light"] .home-main-content .security-docker-nav-item.active svg.lucide *,
+html[data-theme="light"] .home-main-content .net-docker-nav-item.active svg.lucide,
+html[data-theme="light"] .home-main-content .net-docker-nav-item.active svg.lucide *,
+html[data-theme="light"] .home-main-content .data-docker-nav-item.active svg.lucide,
+html[data-theme="light"] .home-main-content .data-docker-nav-item.active svg.lucide *,
+html[data-theme="light"] .home-main-content .reports-docker-nav-item.active svg.lucide,
+html[data-theme="light"] .home-main-content .reports-docker-nav-item.active svg.lucide *,
+html[data-theme="light"] .home-main-content .system-docker-nav-item.active svg.lucide,
+html[data-theme="light"] .home-main-content .system-docker-nav-item.active svg.lucide *,
+html[data-theme="light"] .home-main-content .scenario-btn.active svg.lucide,
+html[data-theme="light"] .home-main-content .scenario-btn.active svg.lucide *,
+html[data-theme="light"] .home-main-content button.action-btn.primary svg.lucide,
+html[data-theme="light"] .home-main-content button.action-btn.primary svg.lucide *,
+html[data-theme="light"] .home-main-content button.action-btn.download.primary svg.lucide,
+html[data-theme="light"] .home-main-content button.action-btn.download.primary svg.lucide *,
+html[data-theme="light"] .home-main-content button.forensic-dl-btn.primary svg.lucide,
+html[data-theme="light"] .home-main-content button.forensic-dl-btn.primary svg.lucide *,
+html[data-theme="light"] .home-main-content button.filter-btn.active svg.lucide,
+html[data-theme="light"] .home-main-content button.filter-btn.active svg.lucide *,
+html[data-theme="light"] .home-main-content .upload-icon-box svg.lucide,
+html[data-theme="light"] .home-main-content .upload-icon-box svg.lucide *,
+html[data-theme="light"] .login-glass-card .login-submit-btn svg.lucide,
+html[data-theme="light"] .login-glass-card .login-submit-btn svg.lucide *,
+html[data-theme="light"] .login-glass-card .action-btn-primary svg.lucide,
+html[data-theme="light"] .login-glass-card .action-btn-primary svg.lucide * {
+  stroke: #ffffff !important;
+  color: #ffffff !important;
+}
