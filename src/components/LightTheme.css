@@ -1031,3 +1031,60 @@ html[data-theme="light"] .doc-preview-modal-content .modal-btn.primary svg * {
   color: #ffffff !important;
   stroke: #ffffff !important;
 }
+
+/* 14. PCAP Dropzone Icon, Tags & Misc Icon Wrappers */
+html[data-theme="light"] .dropzone-container {
+  background: #f8fafc !important;
+  border: 2px dashed #cbd5e1 !important;
+}
+
+html[data-theme="light"] .dropzone-container:hover {
+  background: #f1f5f9 !important;
+  border-color: #64748b !important;
+}
+
+html[data-theme="light"] .dropzone-container.is-dragging {
+  background: #e2e8f0 !important;
+  border-color: #0f172a !important;
+}
+
+html[data-theme="light"] .dropzone-icon-wrap {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #0f172a !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08) !important;
+}
+
+html[data-theme="light"] .dropzone-icon-wrap svg,
+html[data-theme="light"] .dropzone-icon-wrap svg * {
+  color: #0f172a !important;
+  stroke: #0f172a !important;
+}
+
+html[data-theme="light"] .dropzone-title {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .dropzone-sub {
+  color: #475569 !important;
+}
+
+html[data-theme="light"] .dropzone-sub code {
+  background: #e2e8f0 !important;
+  color: #0f172a !important;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}
+
+html[data-theme="light"] .format-tag {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+html[data-theme="light"] .file-icon-wrap,
+html[data-theme="light"] .ver-icon-wrap {
+  background: #f1f5f9 !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #0f172a !important;
+}
