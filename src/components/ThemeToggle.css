@@ -1,0 +1,102 @@
+/* Circular Light / Dark Mode Toggle Button */
+.tx-theme-toggle-btn {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(13, 15, 22, 0.92);
+  color: #f8fafc !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.tx-theme-toggle-btn svg {
+  color: #f8fafc !important;
+  stroke: #f8fafc !important;
+  fill: none !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="light"] .tx-theme-toggle-btn svg,
+.tx-theme-toggle-btn.is-light svg {
+  color: #0f172a !important;
+  stroke: #0f172a !important;
+  fill: none !important;
+  opacity: 1 !important;
+}
+
+.tx-theme-toggle-btn:hover {
+  transform: scale(1.08);
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 16px rgba(255, 255, 255, 0.14);
+}
+
+.tx-theme-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+html[data-theme="light"] .tx-theme-toggle-btn,
+.tx-theme-toggle-btn.is-light {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.24) !important;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+
+html[data-theme="light"] .tx-theme-toggle-btn:hover,
+.tx-theme-toggle-btn.is-light:hover {
+  background: #f1f5f9 !important;
+  border-color: rgba(15, 23, 42, 0.45) !important;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.18) !important;
+}
+
+.tx-theme-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tx-theme-toggle-btn:hover .tx-theme-icon-wrap {
+  transform: rotate(22deg);
+}
+
+/* Floating corner placement on the Login screen */
+.tx-theme-toggle-login {
+  position: fixed;
+  top: 22px;
+  right: 24px;
+  z-index: 120;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+}
+
+/* Dark mode: crisp white dots on pure black background */
+html:not([data-theme="light"]) .tx-dot-pattern {
+  fill: rgba(255, 255, 255, 0.22) !important;
+}
+
+/* Prevent top-right bar from overlapping centered dock on 1280px–1560px laptops */
+@media (max-width: 1560px) {
+  .top-user-tag {
+    display: none !important;
+  }
+  .top-user-bar {
+    gap: 8px !important;
+  }
+}

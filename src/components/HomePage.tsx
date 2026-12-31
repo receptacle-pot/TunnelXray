@@ -11,6 +11,7 @@ import type { ReportsSection } from './Reports';
 import type { SystemSection } from './System';
 import { SubTabsMenu } from './SubTabsMenu';
 import { TunnelXrayLogo } from './TunnelXrayLogo';
+import { ThemeToggle } from './ThemeToggle';
 import {
   ShieldCheck,
   RefreshCw,
@@ -217,7 +218,7 @@ export function HomePage({ user, onLogout }: HomePageProps) {
         cx={1.5}
         cy={1.5}
         cr={1.2}
-        className="pointer-events-none absolute inset-0 h-full w-full fill-white/[0.14]"
+        className="tx-dot-pattern pointer-events-none absolute inset-0 h-full w-full fill-white/[0.14]"
       />
 
       {/* ThreeUI Configured Top Dock Hero Area */}
@@ -245,6 +246,8 @@ export function HomePage({ user, onLogout }: HomePageProps) {
             <span className="top-user-name">{user.name}</span>
             <span className="top-user-tag">{user.role || 'SecOps Lead'}</span>
           </div>
+
+          <ThemeToggle />
 
           <button
             type="button"

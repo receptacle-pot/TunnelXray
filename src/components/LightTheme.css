@@ -1,0 +1,386 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   TUNNELXRAY LIGHT MODE (html[data-theme="light"])
+   Pure white background with crisp black dots + high-contrast surfaces
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+html[data-theme="light"],
+html[data-theme="light"] body,
+html[data-theme="light"] #root,
+html[data-theme="light"] .home-page-container,
+html[data-theme="light"] .viewport-container {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+/* Crisp black dot pattern on pure white background */
+html[data-theme="light"] .home-page-container .tx-dot-pattern,
+html[data-theme="light"] .viewport-container .tx-dot-pattern {
+  fill: rgba(0, 0, 0, 0.26) !important;
+}
+
+/* Tone down WebGL background on login page so white + black dots dominate cleanly */
+html[data-theme="light"] .viewport-container .threeui-background,
+html[data-theme="light"] .viewport-container > canvas {
+  opacity: 0.06 !important;
+  filter: invert(1);
+}
+
+/* Top Dock Navigation Bar */
+html[data-theme="light"] .top-dock-hero-section .animated-top-dock__nav {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border: 1px solid rgba(15, 23, 42, 0.16) !important;
+  box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.04) !important;
+}
+
+html[data-theme="light"] .top-dock-hero-section .animated-top-dock__item,
+html[data-theme="light"] .top-dock-hero-section .animated-top-dock__link,
+html[data-theme="light"] .top-dock-hero-section .animated-top-dock__item *,
+html[data-theme="light"] .top-dock-hero-section .animated-top-dock__link * {
+  color: #334155 !important;
+  opacity: 1 !important;
+  background: transparent !important;
+}
+
+html[data-theme="light"] .top-dock-hero-section .animated-top-dock__item:hover,
+html[data-theme="light"] .top-dock-hero-section .animated-top-dock__item[aria-selected="true"],
+html[data-theme="light"] .top-dock-hero-section .animated-top-dock__item.is-active,
+html[data-theme="light"] .top-dock-hero-section .animated-top-dock__item.active {
+  background: #0f172a !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="light"] .top-dock-hero-section .animated-top-dock__item:hover *,
+html[data-theme="light"] .top-dock-hero-section .animated-top-dock__item[aria-selected="true"] *,
+html[data-theme="light"] .top-dock-hero-section .animated-top-dock__item.is-active *,
+html[data-theme="light"] .top-dock-hero-section .animated-top-dock__item.active * {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* Brand pill, user pill, sign-out button, telemetry chips */
+html[data-theme="light"] .top-brand-pill,
+html[data-theme="light"] .top-user-pill,
+html[data-theme="light"] .top-signout-btn,
+html[data-theme="light"] .telemetry-chip,
+html[data-theme="light"] .header-badge {
+  background: rgba(255, 255, 255, 0.96) !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(15, 23, 42, 0.16) !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
+}
+
+html[data-theme="light"] .top-signout-btn,
+html[data-theme="light"] .top-signout-btn *,
+html[data-theme="light"] .top-brand-pill *,
+html[data-theme="light"] .top-user-pill *,
+html[data-theme="light"] .telemetry-chip * {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .top-signout-btn:hover {
+  background: #f1f5f9 !important;
+  border-color: rgba(15, 23, 42, 0.35) !important;
+}
+
+html[data-theme="light"] .top-brand-pill img,
+html[data-theme="light"] .login-badge-icon img {
+  filter: invert(1);
+}
+
+/* High-contrast Primary / Dark Buttons (MUST have pure white text & icons!) */
+html[data-theme="light"] .run-audit-btn,
+html[data-theme="light"] .login-submit-btn,
+html[data-theme="light"] .action-btn-primary,
+html[data-theme="light"] .action-btn.primary,
+html[data-theme="light"] .forensic-dl-btn.primary,
+html[data-theme="light"] .filter-btn.active,
+html[data-theme="light"] .view-tab.active,
+html[data-theme="light"] .scenario-btn.active,
+html[data-theme="light"] .scenario-btn {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border-color: #0f172a !important;
+}
+
+html[data-theme="light"] .run-audit-btn *,
+html[data-theme="light"] .login-submit-btn *,
+html[data-theme="light"] .action-btn-primary *,
+html[data-theme="light"] .action-btn.primary *,
+html[data-theme="light"] .forensic-dl-btn.primary *,
+html[data-theme="light"] .filter-btn.active *,
+html[data-theme="light"] .view-tab.active *,
+html[data-theme="light"] .scenario-btn * {
+  color: #ffffff !important;
+  stroke: currentColor !important;
+}
+
+html[data-theme="light"] .scenario-btn:not(.active) {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.16) !important;
+}
+
+html[data-theme="light"] .scenario-btn:not(.active) * {
+  color: #0f172a !important;
+}
+
+/* Cards, panels, left dockers, banners, drawers, tables, login card */
+html[data-theme="light"] [class$="-card"],
+html[data-theme="light"] [class$="-panel"],
+html[data-theme="light"] [class$="-docker"],
+html[data-theme="light"] [class$="-toolbar"],
+html[data-theme="light"] [class$="-drawer"],
+html[data-theme="light"] [class$="-banner"],
+html[data-theme="light"] [class$="-container-card"],
+html[data-theme="light"] [class$="-section-card"],
+html[data-theme="light"] [class$="-table-card"],
+html[data-theme="light"] [class$="-header-card"],
+html[data-theme="light"] .login-glass-card,
+html[data-theme="light"] .analysis-left-docker,
+html[data-theme="light"] .security-left-docker,
+html[data-theme="light"] .network-left-docker,
+html[data-theme="light"] .data-left-docker,
+html[data-theme="light"] .reports-left-docker,
+html[data-theme="light"] .system-left-docker,
+html[data-theme="light"] .scenario-toolbar,
+html[data-theme="light"] .soc-card,
+html[data-theme="light"] .radar-chart-card,
+html[data-theme="light"] .dimension-bars-card,
+html[data-theme="light"] .bar-breakdown-card,
+html[data-theme="light"] .tunnels-table-card,
+html[data-theme="light"] .tunnels-table-wrap,
+html[data-theme="light"] .audit-history-card,
+html[data-theme="light"] .audit-card,
+html[data-theme="light"] .audit-table-card,
+html[data-theme="light"] .audit-controls-card,
+html[data-theme="light"] .audit-stat-card,
+html[data-theme="light"] .audit-stats-strip,
+html[data-theme="light"] .audit-hero-bar,
+html[data-theme="light"] .audit-status-banner,
+html[data-theme="light"] .topology-canvas-card,
+html[data-theme="light"] .findings-table-card,
+html[data-theme="light"] .findings-controls-bar,
+html[data-theme="light"] .dissection-table-wrap,
+html[data-theme="light"] .subtabs-menu-panel,
+html[data-theme="light"] .subtabs-menu-drawer,
+html[data-theme="light"] .site-footer {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+  color: #0f172a !important;
+  box-shadow: 0 8px 28px -10px rgba(15, 23, 42, 0.1) !important;
+}
+
+/* Override TransparentTheme.css white text inside all light-mode containers */
+html[data-theme="light"] .home-main-content h1,
+html[data-theme="light"] .home-main-content h2,
+html[data-theme="light"] .home-main-content h3,
+html[data-theme="light"] .home-main-content h4,
+html[data-theme="light"] .home-main-content h5,
+html[data-theme="light"] .home-main-content p,
+html[data-theme="light"] .home-main-content label,
+html[data-theme="light"] .home-main-content strong,
+html[data-theme="light"] .home-main-content td,
+html[data-theme="light"] .home-main-content th,
+html[data-theme="light"] .soc-card *,
+html[data-theme="light"] .scenario-toolbar .toolbar-title,
+html[data-theme="light"] .scenario-toolbar .toolbar-label,
+html[data-theme="light"] .scenario-toolbar .toolbar-subtitle,
+html[data-theme="light"] .scenario-toolbar h3,
+html[data-theme="light"] .scenario-toolbar p,
+html[data-theme="light"] .scenario-toolbar span:not(.scenario-btn *),
+html[data-theme="light"] .login-glass-card h1,
+html[data-theme="light"] .login-glass-card p,
+html[data-theme="light"] .login-glass-card label,
+html[data-theme="light"] .login-glass-card .checkbox-label span,
+html[data-theme="light"] .login-glass-card .forgot-link-btn,
+html[data-theme="light"] .login-glass-card .link-switch,
+html[data-theme="light"] .login-glass-card .login-footer,
+html[data-theme="light"] .view-tab:not(.active),
+html[data-theme="light"] .site-footer {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .home-main-content p,
+html[data-theme="light"] .workspace-subtitle,
+html[data-theme="light"] .login-subtitle,
+html[data-theme="light"] .soc-card .card-subtitle,
+html[data-theme="light"] .soc-card .card-label,
+html[data-theme="light"] .soc-card .soc-sub,
+html[data-theme="light"] .soc-card .soc-label,
+html[data-theme="light"] .kpi-label,
+html[data-theme="light"] .kpi-l,
+html[data-theme="light"] .telemetry-label,
+html[data-theme="light"] .top-user-tag {
+  color: #475569 !important;
+}
+
+/* Re-protect white text on dark buttons inside .home-main-content / .login-glass-card */
+html[data-theme="light"] .home-main-content .run-audit-btn,
+html[data-theme="light"] .home-main-content .run-audit-btn *,
+html[data-theme="light"] .home-main-content .scenario-btn.active,
+html[data-theme="light"] .home-main-content .scenario-btn.active *,
+html[data-theme="light"] .home-main-content .action-btn.primary,
+html[data-theme="light"] .home-main-content .action-btn.primary *,
+html[data-theme="light"] .home-main-content .forensic-dl-btn.primary,
+html[data-theme="light"] .home-main-content .forensic-dl-btn.primary *,
+html[data-theme="light"] .home-main-content .filter-btn.active,
+html[data-theme="light"] .home-main-content .filter-btn.active *,
+html[data-theme="light"] .login-glass-card .login-submit-btn,
+html[data-theme="light"] .login-glass-card .login-submit-btn *,
+html[data-theme="light"] .login-glass-card .view-tab.active,
+html[data-theme="light"] .login-glass-card .view-tab.active * {
+  color: #ffffff !important;
+}
+
+/* Secondary nested surfaces & code blocks */
+html[data-theme="light"] .input-wrapper,
+html[data-theme="light"] .spi-pair-tracking-bar,
+html[data-theme="light"] .formula-equation-box,
+html[data-theme="light"] .cvss-vector-box,
+html[data-theme="light"] .evidence-hex-card,
+html[data-theme="light"] .code-template-viewport,
+html[data-theme="light"] .d-spec-cell,
+html[data-theme="light"] .impact-cell,
+html[data-theme="light"] .sa-kpi-pill,
+html[data-theme="light"] .ai-kpi-box,
+html[data-theme="light"] .p-stat,
+html[data-theme="light"] .view-switch-nav,
+html[data-theme="light"] pre,
+html[data-theme="light"] code {
+  background-color: #f8fafc !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+  color: #0f172a !important;
+}
+
+/* Login form controls */
+html[data-theme="light"] .login-glass-card .input-icon,
+html[data-theme="light"] .login-glass-card .toggle-password {
+  color: #475569 !important;
+}
+
+html[data-theme="light"] .login-glass-card .checkbox-custom {
+  border-color: rgba(15, 23, 42, 0.4) !important;
+  background: #ffffff !important;
+}
+
+html[data-theme="light"] .login-glass-card input:checked + .checkbox-custom {
+  background: #0f172a !important;
+  border-color: #0f172a !important;
+}
+
+/* Left docker navigation items */
+html[data-theme="light"] .docker-nav-item,
+html[data-theme="light"] .security-docker-nav-item,
+html[data-theme="light"] .net-docker-nav-item,
+html[data-theme="light"] .data-docker-nav-item,
+html[data-theme="light"] .reports-docker-nav-item,
+html[data-theme="light"] .system-docker-nav-item {
+  color: #334155 !important;
+  background: transparent !important;
+}
+
+html[data-theme="light"] .docker-nav-item:hover,
+html[data-theme="light"] .security-docker-nav-item:hover,
+html[data-theme="light"] .net-docker-nav-item:hover,
+html[data-theme="light"] .data-docker-nav-item:hover,
+html[data-theme="light"] .reports-docker-nav-item:hover,
+html[data-theme="light"] .system-docker-nav-item:hover {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .docker-nav-item.active,
+html[data-theme="light"] .security-docker-nav-item.active,
+html[data-theme="light"] .net-docker-nav-item.active,
+html[data-theme="light"] .data-docker-nav-item.active,
+html[data-theme="light"] .reports-docker-nav-item.active,
+html[data-theme="light"] .system-docker-nav-item.active {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border-color: #0f172a !important;
+}
+
+html[data-theme="light"] .docker-nav-item.active *,
+html[data-theme="light"] .security-docker-nav-item.active *,
+html[data-theme="light"] .net-docker-nav-item.active *,
+html[data-theme="light"] .data-docker-nav-item.active *,
+html[data-theme="light"] .reports-docker-nav-item.active *,
+html[data-theme="light"] .system-docker-nav-item.active * {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* Tables */
+html[data-theme="light"] table thead th {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.14) !important;
+}
+
+html[data-theme="light"] table tbody tr {
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+}
+
+html[data-theme="light"] table tbody tr:hover td {
+  background-color: #f8fafc !important;
+}
+
+/* Inputs, Selects & Dropdowns */
+html[data-theme="light"] input,
+html[data-theme="light"] textarea,
+html[data-theme="light"] select,
+html[data-theme="light"] select option,
+html[data-theme="light"] .protocol-filter-select,
+html[data-theme="light"] .protocol-filter-select option,
+html[data-theme="light"] .f-filter-item select,
+html[data-theme="light"] .f-filter-item select option,
+html[data-theme="light"] .cap-select,
+html[data-theme="light"] .cap-select option,
+html[data-theme="light"] .net-select,
+html[data-theme="light"] .net-select option,
+html[data-theme="light"] .pol-select,
+html[data-theme="light"] .pol-select option,
+html[data-theme="light"] .form-select,
+html[data-theme="light"] .form-select option {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.22) !important;
+}
+
+html[data-theme="light"] input::placeholder,
+html[data-theme="light"] textarea::placeholder {
+  color: #64748b !important;
+}
+
+/* Keep alert / critical / status colors sharp */
+html[data-theme="light"] .status-pill.fail,
+html[data-theme="light"] .status-pill.threat,
+html[data-theme="light"] .status-pill.error,
+html[data-theme="light"] .badge.badge-danger,
+html[data-theme="light"] .status-critical,
+html[data-theme="light"] .status-warning,
+html[data-theme="light"] .f-sev-badge.critical,
+html[data-theme="light"] .f-sev-badge.high {
+  color: #dc2626 !important;
+  border-color: rgba(220, 38, 38, 0.35) !important;
+}
+
+/* Light-mode Topology SVG canvas */
+html[data-theme="light"] .topology-svg {
+  background: #f8fafc !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+}
+
+html[data-theme="light"] .topology-svg text {
+  fill: #0f172a !important;
+}
+
+html[data-theme="light"] .topology-svg .node-circle {
+  fill: #ffffff !important;
+  stroke: #0f172a !important;
+}
+
+html[data-theme="light"] .topology-svg .node-status-core {
+  fill: #0f172a !important;
+}

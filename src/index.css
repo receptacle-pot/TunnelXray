@@ -1,4 +1,5 @@
 @import './components/TransparentTheme.css';
+@import './components/LightTheme.css';
 
 @tailwind base;
 @tailwind components;
