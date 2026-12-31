@@ -535,7 +535,7 @@ export function CertifiedReports() {
                   <div>
                     <span className="doc-official-stamp">OFFICIAL CERTIFIED AUDIT DOSSIER</span>
                     <h2 className="doc-main-title">TunnelXray Protocol Security Assessment</h2>
-                    <span className="doc-meta-line">Document ID: TX-SEC-2026-${canonicalHash.slice(0, 8)} • Target: {activeFileName} • Status: Verified Valid</span>
+                    <span className="doc-meta-line">Document ID: TX-SEC-2026-{canonicalHash.slice(0, 8).toUpperCase()} • Target: {activeFileName} • Status: Verified Valid</span>
                   </div>
                   <div className="doc-seal-stamp">
                     <ShieldCheck size={28} />

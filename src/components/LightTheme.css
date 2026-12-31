@@ -848,3 +848,186 @@ html[data-theme="light"] .login-glass-card .action-btn-primary svg.lucide * {
   stroke: #ffffff !important;
   color: #ffffff !important;
 }
+
+/* 13. Certified Reports — Document Preview Modal (crisp paper dossier look) */
+html[data-theme="light"] .doc-preview-modal-overlay {
+  background: rgba(15, 23, 42, 0.45) !important;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+html[data-theme="light"] .doc-preview-modal-content {
+  background: #ffffff !important;
+  border: 1px solid rgba(15, 23, 42, 0.14) !important;
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.22) !important;
+}
+
+html[data-theme="light"] .doc-preview-modal-content .modal-header {
+  background: #f8fafc !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+html[data-theme="light"] .doc-preview-modal-content .modal-header h4 {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .doc-preview-modal-content .modal-icon,
+html[data-theme="light"] .doc-preview-modal-content .modal-icon *,
+html[data-theme="light"] .doc-preview-modal-content .modal-close-btn,
+html[data-theme="light"] .doc-preview-modal-content .modal-close-btn * {
+  color: #0f172a !important;
+  stroke: #0f172a !important;
+}
+
+html[data-theme="light"] .doc-preview-modal-content .modal-close-btn {
+  opacity: 0.7;
+  border-radius: 6px;
+}
+
+html[data-theme="light"] .doc-preview-modal-content .modal-close-btn:hover {
+  opacity: 1;
+  background: #e2e8f0 !important;
+}
+
+html[data-theme="light"] .doc-preview-modal-content .modal-document-body {
+  background: #f1f5f9 !important;
+}
+
+html[data-theme="light"] .doc-preview-modal-content .doc-page-paper {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #0f172a !important;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08) !important;
+}
+
+html[data-theme="light"] .doc-preview-modal-content .doc-header-row {
+  border-bottom: 2px solid #0f172a !important;
+}
+
+html[data-theme="light"] .doc-preview-modal-content .doc-official-stamp {
+  color: #047857 !important;
+}
+
+html[data-theme="light"] .doc-preview-modal-content .doc-main-title {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .doc-preview-modal-content .doc-meta-line {
+  color: #475569 !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="light"] .doc-preview-modal-content .doc-seal-stamp {
+  color: #047857 !important;
+  background: #ecfdf5 !important;
+  border: 2px dashed #059669 !important;
+}
+
+html[data-theme="light"] .doc-preview-modal-content .doc-seal-stamp svg,
+html[data-theme="light"] .doc-preview-modal-content .doc-seal-stamp svg * {
+  color: #047857 !important;
+  stroke: #047857 !important;
+}
+
+html[data-theme="light"] .doc-preview-modal-content .doc-tamper-callout {
+  background: #f8fafc !important;
+  border: 1px solid #cbd5e1 !important;
+  border-left: 3px solid #0f172a !important;
+}
+
+html[data-theme="light"] .doc-preview-modal-content .doc-tamper-callout strong {
+  color: #334155 !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="light"] .doc-preview-modal-content .doc-tamper-callout code {
+  color: #0f172a !important;
+  background: transparent !important;
+}
+
+html[data-theme="light"] .doc-preview-modal-content .doc-section-block h3 {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .doc-preview-modal-content .doc-section-block p,
+html[data-theme="light"] .doc-preview-modal-content .doc-section-block p strong {
+  color: #334155 !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="light"] .doc-preview-modal-content .doc-section-block p strong {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .doc-preview-modal-content .doc-conformance-table {
+  border: 1px solid #cbd5e1 !important;
+  background: #ffffff !important;
+}
+
+html[data-theme="light"] .doc-preview-modal-content .doc-conformance-table .table-row {
+  border-bottom: 1px solid #e2e8f0 !important;
+  color: #334155 !important;
+  background: #ffffff !important;
+}
+
+html[data-theme="light"] .doc-preview-modal-content .doc-conformance-table .table-row:nth-child(even):not(.head) {
+  background: #f8fafc !important;
+}
+
+html[data-theme="light"] .doc-preview-modal-content .doc-conformance-table .table-row.head {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="light"] .doc-preview-modal-content .doc-conformance-table .table-row .pass {
+  color: #047857 !important;
+  font-weight: 800 !important;
+}
+
+html[data-theme="light"] .doc-preview-modal-content .doc-signoff-row {
+  border-top: 1px solid #cbd5e1 !important;
+  color: #475569 !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="light"] .doc-preview-modal-content .doc-signoff-row strong {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .doc-preview-modal-content .modal-footer {
+  background: #f8fafc !important;
+  border-top: 1px solid #e2e8f0 !important;
+}
+
+html[data-theme="light"] .doc-preview-modal-content .modal-btn.secondary {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .doc-preview-modal-content .modal-btn.secondary:hover {
+  background: #f1f5f9 !important;
+  border-color: #94a3b8 !important;
+}
+
+html[data-theme="light"] .doc-preview-modal-content .modal-btn.primary {
+  background: #0f172a !important;
+  border: 1px solid #0f172a !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="light"] .doc-preview-modal-content .modal-btn.primary:hover {
+  background: #1e293b !important;
+  border-color: #1e293b !important;
+}
+
+html[data-theme="light"] .doc-preview-modal-content .modal-btn.primary *,
+html[data-theme="light"] .doc-preview-modal-content .modal-btn.primary span,
+html[data-theme="light"] .doc-preview-modal-content .modal-btn.primary svg,
+html[data-theme="light"] .doc-preview-modal-content .modal-btn.primary svg * {
+  background: transparent !important;
+  border: none !important;
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
