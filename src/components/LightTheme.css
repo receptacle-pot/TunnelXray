@@ -1,6 +1,7 @@
 /* ═══════════════════════════════════════════════════════════════════════════
    TUNNELXRAY LIGHT MODE (html[data-theme="light"])
-   Pure white background with crisp black dots + high-contrast surfaces
+   Pure white background with crisp black dots + universal high-contrast surfaces
+   Mirrors every container selector in TransparentTheme.css so ZERO boxes stay black.
    ═══════════════════════════════════════════════════════════════════════════ */
 
 html[data-theme="light"],
@@ -25,7 +26,328 @@ html[data-theme="light"] .viewport-container > canvas {
   filter: invert(1);
 }
 
-/* Top Dock Navigation Bar */
+/* 1. All outer cards, dockers, banners, modals, hero bars -> CRISP WHITE */
+html[data-theme="light"] [class$="-card"],
+html[data-theme="light"] [class$="-panel"],
+html[data-theme="light"] [class$="-docker"],
+html[data-theme="light"] [class$="-toolbar"],
+html[data-theme="light"] [class$="-drawer"],
+html[data-theme="light"] [class$="-banner"],
+html[data-theme="light"] [class$="-container-card"],
+html[data-theme="light"] [class$="-section-card"],
+html[data-theme="light"] [class$="-table-card"],
+html[data-theme="light"] [class$="-header-card"],
+html[data-theme="light"] .analysis-left-docker,
+html[data-theme="light"] .security-left-docker,
+html[data-theme="light"] .network-left-docker,
+html[data-theme="light"] .data-left-docker,
+html[data-theme="light"] .reports-left-docker,
+html[data-theme="light"] .system-left-docker,
+html[data-theme="light"] .scenario-toolbar,
+html[data-theme="light"] .soc-card,
+html[data-theme="light"] .radar-chart-card,
+html[data-theme="light"] .dimension-bars-card,
+html[data-theme="light"] .bar-breakdown-card,
+html[data-theme="light"] .tunnels-table-card,
+html[data-theme="light"] .tunnels-table-wrap,
+html[data-theme="light"] .audit-history-card,
+html[data-theme="light"] .audit-card,
+html[data-theme="light"] .audit-table-card,
+html[data-theme="light"] .audit-controls-card,
+html[data-theme="light"] .audit-stat-card,
+html[data-theme="light"] .audit-stats-strip,
+html[data-theme="light"] .audit-hero-bar,
+html[data-theme="light"] .audit-status-banner,
+html[data-theme="light"] .net-header-card,
+html[data-theme="light"] .tb-header-card,
+html[data-theme="light"] .comp-header-card,
+html[data-theme="light"] .history-header-card,
+html[data-theme="light"] .dataset-header-card,
+html[data-theme="light"] .registry-header-card,
+html[data-theme="light"] .sa-header-card,
+html[data-theme="light"] .findings-header-card,
+html[data-theme="light"] .finding-details-header-card,
+html[data-theme="light"] .fd-header-card,
+html[data-theme="light"] .score-header-card,
+html[data-theme="light"] .ss-header-card,
+html[data-theme="light"] .ai-header-card,
+html[data-theme="light"] .pol-header-card,
+html[data-theme="light"] .topology-canvas-card,
+html[data-theme="light"] .sa-vector-details-panel,
+html[data-theme="light"] .mitre-table-card,
+html[data-theme="light"] .roadmap-card,
+html[data-theme="light"] .finding-card,
+html[data-theme="light"] .findings-table-card,
+html[data-theme="light"] .findings-controls-bar,
+html[data-theme="light"] .fd-card,
+html[data-theme="light"] .remediation-section-card,
+html[data-theme="light"] .evidence-hex-card,
+html[data-theme="light"] .code-template-viewport,
+html[data-theme="light"] .score-kpi-card,
+html[data-theme="light"] .composite-score-hero,
+html[data-theme="light"] .formula-card,
+html[data-theme="light"] .dim-card,
+html[data-theme="light"] .ledger-card,
+html[data-theme="light"] .ai-model-card,
+html[data-theme="light"] .ai-panel,
+html[data-theme="light"] .mandate-card,
+html[data-theme="light"] .pol-table-card,
+html[data-theme="light"] .partition-card,
+html[data-theme="light"] .deep-card,
+html[data-theme="light"] .registry-table-card,
+html[data-theme="light"] .retrain-card,
+html[data-theme="light"] .telemetry-card,
+html[data-theme="light"] .history-table-container,
+html[data-theme="light"] .tab-placeholder-card,
+html[data-theme="light"] .dashboard-card,
+html[data-theme="light"] .metric-card,
+html[data-theme="light"] .exec-scorecard-card,
+html[data-theme="light"] .pillar-card,
+html[data-theme="light"] .recommendations-card,
+html[data-theme="light"] .attestation-card,
+html[data-theme="light"] .compliance-stats-strip,
+html[data-theme="light"] .framework-selector-card,
+html[data-theme="light"] .control-row-card,
+html[data-theme="light"] .controls-list-container,
+html[data-theme="light"] .events-catalog-panel,
+html[data-theme="light"] .dissector-inspector-panel,
+html[data-theme="light"] .decoded-fields-card,
+html[data-theme="light"] .hexdump-container-card,
+html[data-theme="light"] .notarization-footer-card,
+html[data-theme="light"] .hw-card,
+html[data-theme="light"] .xfrm-cache-card,
+html[data-theme="light"] .buffer-metric-card,
+html[data-theme="light"] .latency-histogram-card,
+html[data-theme="light"] .kpi-card,
+html[data-theme="light"] .settings-section-card,
+html[data-theme="light"] .official-report-card,
+html[data-theme="light"] .tamper-seal-section-card,
+html[data-theme="light"] .pulse-kpi-card,
+html[data-theme="light"] .service-health-card,
+html[data-theme="light"] .pref-card,
+html[data-theme="light"] .pcap-header-toolbar,
+html[data-theme="light"] .upload-card,
+html[data-theme="light"] .distribution-card,
+html[data-theme="light"] .stage-step-card,
+html[data-theme="light"] .dissection-table-wrap,
+html[data-theme="light"] .frame-detail-drawer,
+html[data-theme="light"] .ipsec-header-banner,
+html[data-theme="light"] .ipsec-stat-card,
+html[data-theme="light"] .replay-diagnostic-card,
+html[data-theme="light"] .sequence-continuity-card,
+html[data-theme="light"] .ike-header-banner,
+html[data-theme="light"] .state-machine-card,
+html[data-theme="light"] .proposal-matrix-card,
+html[data-theme="light"] .crypto-header-banner,
+html[data-theme="light"] .compliance-spec-card,
+html[data-theme="light"] .crypto-matrix-card,
+html[data-theme="light"] .traffic-header-banner,
+html[data-theme="light"] .classifier-card,
+html[data-theme="light"] .features-importance-card,
+html[data-theme="light"] .evidence-header-banner,
+html[data-theme="light"] .evidence-list-card,
+html[data-theme="light"] .forensic-inspector-card,
+html[data-theme="light"] .net-dossier-card,
+html[data-theme="light"] .preset-card,
+html[data-theme="light"] .tb-panel,
+html[data-theme="light"] .stream-preview-card,
+html[data-theme="light"] .cap-picker-card,
+html[data-theme="light"] .delta-card,
+html[data-theme="light"] .diff-table-card,
+html[data-theme="light"] .certified-hero-bar,
+html[data-theme="light"] .settings-hero-bar,
+html[data-theme="light"] .health-hero-bar,
+html[data-theme="light"] .compliance-header-banner,
+html[data-theme="light"] .forensic-top-bar,
+html[data-theme="light"] .engine-top-bar,
+html[data-theme="light"] .subview-header-card,
+html[data-theme="light"] .subview-table-card,
+html[data-theme="light"] .artifact-modal-content,
+html[data-theme="light"] .artifact-section-card,
+html[data-theme="light"] .artifact-kpi-card,
+html[data-theme="light"] .artifact-seal-box,
+html[data-theme="light"] .no-records-card,
+html[data-theme="light"] .no-findings-box,
+html[data-theme="light"] .login-glass-card,
+html[data-theme="light"] .stage-step-card,
+html[data-theme="light"] .exchange-step-card,
+html[data-theme="light"] .subtabs-menu-panel,
+html[data-theme="light"] .subtabs-menu-drawer,
+html[data-theme="light"] .site-footer {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+  color: #0f172a !important;
+  box-shadow: 0 8px 26px -10px rgba(15, 23, 42, 0.1) !important;
+}
+
+/* 2. All inner sub-boxes, metric chips, panels, code blocks -> SUBTLE SLATE WHITE */
+html[data-theme="light"] .sa-vector-card-btn,
+html[data-theme="light"] .v-block,
+html[data-theme="light"] .vector-box,
+html[data-theme="light"] .dossier-box,
+html[data-theme="light"] .history-stat-box,
+html[data-theme="light"] .dataset-stat-box,
+html[data-theme="light"] .registry-stat-box,
+html[data-theme="light"] .summary-stat-box,
+html[data-theme="light"] .dropzone-container,
+html[data-theme="light"] .fingerprint-meta-box,
+html[data-theme="light"] .hash-row,
+html[data-theme="light"] .tree-item,
+html[data-theme="light"] .hex-dump-block,
+html[data-theme="light"] .hex-ascii-split-box,
+html[data-theme="light"] .replay-bitmask-container,
+html[data-theme="light"] .continuity-svg-wrap,
+html[data-theme="light"] .exchange-step-card,
+html[data-theme="light"] .spi-pair-tracking-bar,
+html[data-theme="light"] .proposal-table-wrap,
+html[data-theme="light"] .c-table-wrap,
+html[data-theme="light"] .rf-class-item,
+html[data-theme="light"] .anomaly-score-display,
+html[data-theme="light"] .p-specs-box,
+html[data-theme="light"] .p-verdict-box,
+html[data-theme="light"] .t-stat-cell,
+html[data-theme="light"] .d-spec-cell,
+html[data-theme="light"] .seal-hash-display-box,
+html[data-theme="light"] .attest-cell,
+html[data-theme="light"] .signoff-box,
+html[data-theme="light"] .hash-display-row,
+html[data-theme="light"] .control-title-box,
+html[data-theme="light"] .control-detail-body,
+html[data-theme="light"] .event-item-card,
+html[data-theme="light"] .field-entry,
+html[data-theme="light"] .hexdump-body,
+html[data-theme="light"] .weight-slider-item,
+html[data-theme="light"] .reports-docker-footer,
+html[data-theme="light"] .system-docker-footer,
+html[data-theme="light"] .rec-box-alert,
+html[data-theme="light"] .table-responsive-wrap,
+html[data-theme="light"] .input-icon-wrap,
+html[data-theme="light"] .svc-icon-box,
+html[data-theme="light"] .svc-telemetry-strip,
+html[data-theme="light"] .svc-specs-grid,
+html[data-theme="light"] .hist-bars-container,
+html[data-theme="light"] .table-search-box,
+html[data-theme="light"] .audit-grade-box,
+html[data-theme="light"] .artifact-toast-banner,
+html[data-theme="light"] .artifact-hex-view,
+html[data-theme="light"] .artifact-finding-row,
+html[data-theme="light"] .auth-metrics-box,
+html[data-theme="light"] .vuln-banner-item,
+html[data-theme="light"] .canvas-header-bar,
+html[data-theme="light"] .svg-wrapper,
+html[data-theme="light"] .matrix-table-wrap,
+html[data-theme="light"] .matrix-cell,
+html[data-theme="light"] .models-table-wrap,
+html[data-theme="light"] .confusion-matrix-box,
+html[data-theme="light"] .cm-cell,
+html[data-theme="light"] .drift-monitor-box,
+html[data-theme="light"] .split-cards-grid .split-info-box,
+html[data-theme="light"] .class-item-row,
+html[data-theme="light"] .feature-row-item,
+html[data-theme="light"] .model-row-item,
+html[data-theme="light"] .archive-row-item,
+html[data-theme="light"] .form-slider-group,
+html[data-theme="light"] .telemetry-chip,
+html[data-theme="light"] .history-table-header,
+html[data-theme="light"] .models-table-header,
+html[data-theme="light"] .search-input-wrap,
+html[data-theme="light"] .filter-btn,
+html[data-theme="light"] .net-filter-wrap,
+html[data-theme="light"] .net-select,
+html[data-theme="light"] .split-preset-btn,
+html[data-theme="light"] .toggle-chip,
+html[data-theme="light"] .tb-select,
+html[data-theme="light"] .comp-select,
+html[data-theme="light"] .subview-metric-box,
+html[data-theme="light"] .proof-box,
+html[data-theme="light"] .full-sha-box,
+html[data-theme="light"] .docker-footer-widget,
+html[data-theme="light"] .f-stat-cell,
+html[data-theme="light"] .f-search-input-wrap,
+html[data-theme="light"] .f-filter-item,
+html[data-theme="light"] .cvss-vector-box,
+html[data-theme="light"] .impact-cell,
+html[data-theme="light"] .template-top-bar,
+html[data-theme="light"] .formula-equation-box,
+html[data-theme="light"] .ai-kpi-box,
+html[data-theme="light"] .corr-item,
+html[data-theme="light"] .pol-kpi-pill,
+html[data-theme="light"] .sa-kpi-pill,
+html[data-theme="light"] .kpi-icon-box,
+html[data-theme="light"] .comp-stat-cell,
+html[data-theme="light"] .pillar-icon-box,
+html[data-theme="light"] .hw-icon-box,
+html[data-theme="light"] .xfrm-table-wrap,
+html[data-theme="light"] .engine-notice-banner,
+html[data-theme="light"] .pulse-notice-banner,
+html[data-theme="light"] .settings-notice-banner,
+html[data-theme="light"] .download-notice-banner,
+html[data-theme="light"] .export-notification-banner,
+html[data-theme="light"] .flush-notice-banner,
+html[data-theme="light"] .bench-result-banner,
+html[data-theme="light"] .offset-pill,
+html[data-theme="light"] .offset-tag-strip,
+html[data-theme="light"] .input-wrapper,
+html[data-theme="light"] .view-switch-nav,
+html[data-theme="light"] pre,
+html[data-theme="light"] code {
+  background: #f8fafc !important;
+  background-color: #f8fafc !important;
+  background-image: none !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+  color: #0f172a !important;
+}
+
+/* 3. Universal high-contrast text inside ALL light-mode content */
+html[data-theme="light"] .home-main-content h1,
+html[data-theme="light"] .home-main-content h2,
+html[data-theme="light"] .home-main-content h3,
+html[data-theme="light"] .home-main-content h4,
+html[data-theme="light"] .home-main-content h5,
+html[data-theme="light"] .home-main-content h6,
+html[data-theme="light"] .home-main-content p,
+html[data-theme="light"] .home-main-content span,
+html[data-theme="light"] .home-main-content div,
+html[data-theme="light"] .home-main-content label,
+html[data-theme="light"] .home-main-content strong,
+html[data-theme="light"] .home-main-content em,
+html[data-theme="light"] .home-main-content li,
+html[data-theme="light"] .home-main-content a,
+html[data-theme="light"] .home-main-content td,
+html[data-theme="light"] .home-main-content th,
+html[data-theme="light"] .home-main-content code,
+html[data-theme="light"] .home-main-content pre,
+html[data-theme="light"] .home-main-content button,
+html[data-theme="light"] .login-glass-card h1,
+html[data-theme="light"] .login-glass-card p,
+html[data-theme="light"] .login-glass-card span,
+html[data-theme="light"] .login-glass-card label,
+html[data-theme="light"] .login-glass-card button,
+html[data-theme="light"] .login-glass-card a,
+html[data-theme="light"] .site-footer,
+html[data-theme="light"] .site-footer * {
+  color: #0f172a !important;
+}
+
+/* Soft muted secondary hierarchy */
+html[data-theme="light"] .home-main-content p,
+html[data-theme="light"] .workspace-subtitle,
+html[data-theme="light"] .login-subtitle,
+html[data-theme="light"] .kpi-label,
+html[data-theme="light"] .kpi-l,
+html[data-theme="light"] .telemetry-label,
+html[data-theme="light"] .top-user-tag,
+html[data-theme="light"] .stat-sub,
+html[data-theme="light"] .form-hint,
+html[data-theme="light"] .dim-sub-caption,
+html[data-theme="light"] .stat-subtext,
+html[data-theme="light"] .kpi-sub-text {
+  color: #334155 !important;
+}
+
+/* 4. Top Dock Navigation Bar */
 html[data-theme="light"] .top-dock-hero-section .animated-top-dock__nav {
   background: rgba(255, 255, 255, 0.96) !important;
   border: 1px solid rgba(15, 23, 42, 0.16) !important;
@@ -77,210 +399,26 @@ html[data-theme="light"] .telemetry-chip * {
   color: #0f172a !important;
 }
 
-html[data-theme="light"] .top-signout-btn:hover {
-  background: #f1f5f9 !important;
-  border-color: rgba(15, 23, 42, 0.35) !important;
-}
-
 html[data-theme="light"] .top-brand-pill img,
 html[data-theme="light"] .login-badge-icon img {
   filter: invert(1);
 }
 
-/* High-contrast Primary / Dark Buttons (MUST have pure white text & icons!) */
-html[data-theme="light"] .run-audit-btn,
-html[data-theme="light"] .login-submit-btn,
-html[data-theme="light"] .action-btn-primary,
-html[data-theme="light"] .action-btn.primary,
-html[data-theme="light"] .forensic-dl-btn.primary,
-html[data-theme="light"] .filter-btn.active,
-html[data-theme="light"] .view-tab.active,
-html[data-theme="light"] .scenario-btn.active,
-html[data-theme="light"] .scenario-btn {
-  background: #0f172a !important;
-  color: #ffffff !important;
-  border-color: #0f172a !important;
-}
-
-html[data-theme="light"] .run-audit-btn *,
-html[data-theme="light"] .login-submit-btn *,
-html[data-theme="light"] .action-btn-primary *,
-html[data-theme="light"] .action-btn.primary *,
-html[data-theme="light"] .forensic-dl-btn.primary *,
-html[data-theme="light"] .filter-btn.active *,
-html[data-theme="light"] .view-tab.active *,
-html[data-theme="light"] .scenario-btn * {
-  color: #ffffff !important;
-  stroke: currentColor !important;
-}
-
-html[data-theme="light"] .scenario-btn:not(.active) {
-  background: #f1f5f9 !important;
-  color: #0f172a !important;
-  border-color: rgba(15, 23, 42, 0.16) !important;
-}
-
-html[data-theme="light"] .scenario-btn:not(.active) * {
-  color: #0f172a !important;
-}
-
-/* Cards, panels, left dockers, banners, drawers, tables, login card */
-html[data-theme="light"] [class$="-card"],
-html[data-theme="light"] [class$="-panel"],
-html[data-theme="light"] [class$="-docker"],
-html[data-theme="light"] [class$="-toolbar"],
-html[data-theme="light"] [class$="-drawer"],
-html[data-theme="light"] [class$="-banner"],
-html[data-theme="light"] [class$="-container-card"],
-html[data-theme="light"] [class$="-section-card"],
-html[data-theme="light"] [class$="-table-card"],
-html[data-theme="light"] [class$="-header-card"],
-html[data-theme="light"] .login-glass-card,
-html[data-theme="light"] .analysis-left-docker,
-html[data-theme="light"] .security-left-docker,
-html[data-theme="light"] .network-left-docker,
-html[data-theme="light"] .data-left-docker,
-html[data-theme="light"] .reports-left-docker,
-html[data-theme="light"] .system-left-docker,
-html[data-theme="light"] .scenario-toolbar,
-html[data-theme="light"] .soc-card,
-html[data-theme="light"] .radar-chart-card,
-html[data-theme="light"] .dimension-bars-card,
-html[data-theme="light"] .bar-breakdown-card,
-html[data-theme="light"] .tunnels-table-card,
-html[data-theme="light"] .tunnels-table-wrap,
-html[data-theme="light"] .audit-history-card,
-html[data-theme="light"] .audit-card,
-html[data-theme="light"] .audit-table-card,
-html[data-theme="light"] .audit-controls-card,
-html[data-theme="light"] .audit-stat-card,
-html[data-theme="light"] .audit-stats-strip,
-html[data-theme="light"] .audit-hero-bar,
-html[data-theme="light"] .audit-status-banner,
-html[data-theme="light"] .topology-canvas-card,
-html[data-theme="light"] .findings-table-card,
-html[data-theme="light"] .findings-controls-bar,
-html[data-theme="light"] .dissection-table-wrap,
-html[data-theme="light"] .subtabs-menu-panel,
-html[data-theme="light"] .subtabs-menu-drawer,
-html[data-theme="light"] .site-footer {
-  background-color: #ffffff !important;
-  background-image: none !important;
-  border-color: rgba(15, 23, 42, 0.14) !important;
-  color: #0f172a !important;
-  box-shadow: 0 8px 28px -10px rgba(15, 23, 42, 0.1) !important;
-}
-
-/* Override TransparentTheme.css white text inside all light-mode containers */
-html[data-theme="light"] .home-main-content h1,
-html[data-theme="light"] .home-main-content h2,
-html[data-theme="light"] .home-main-content h3,
-html[data-theme="light"] .home-main-content h4,
-html[data-theme="light"] .home-main-content h5,
-html[data-theme="light"] .home-main-content p,
-html[data-theme="light"] .home-main-content label,
-html[data-theme="light"] .home-main-content strong,
-html[data-theme="light"] .home-main-content td,
-html[data-theme="light"] .home-main-content th,
-html[data-theme="light"] .soc-card *,
-html[data-theme="light"] .scenario-toolbar .toolbar-title,
-html[data-theme="light"] .scenario-toolbar .toolbar-label,
-html[data-theme="light"] .scenario-toolbar .toolbar-subtitle,
-html[data-theme="light"] .scenario-toolbar h3,
-html[data-theme="light"] .scenario-toolbar p,
-html[data-theme="light"] .scenario-toolbar span:not(.scenario-btn *),
-html[data-theme="light"] .login-glass-card h1,
-html[data-theme="light"] .login-glass-card p,
-html[data-theme="light"] .login-glass-card label,
-html[data-theme="light"] .login-glass-card .checkbox-label span,
-html[data-theme="light"] .login-glass-card .forgot-link-btn,
-html[data-theme="light"] .login-glass-card .link-switch,
-html[data-theme="light"] .login-glass-card .login-footer,
-html[data-theme="light"] .view-tab:not(.active),
-html[data-theme="light"] .site-footer {
-  color: #0f172a !important;
-}
-
-html[data-theme="light"] .home-main-content p,
-html[data-theme="light"] .workspace-subtitle,
-html[data-theme="light"] .login-subtitle,
-html[data-theme="light"] .soc-card .card-subtitle,
-html[data-theme="light"] .soc-card .card-label,
-html[data-theme="light"] .soc-card .soc-sub,
-html[data-theme="light"] .soc-card .soc-label,
-html[data-theme="light"] .kpi-label,
-html[data-theme="light"] .kpi-l,
-html[data-theme="light"] .telemetry-label,
-html[data-theme="light"] .top-user-tag {
-  color: #475569 !important;
-}
-
-/* Re-protect white text on dark buttons inside .home-main-content / .login-glass-card */
-html[data-theme="light"] .home-main-content .run-audit-btn,
-html[data-theme="light"] .home-main-content .run-audit-btn *,
-html[data-theme="light"] .home-main-content .scenario-btn.active,
-html[data-theme="light"] .home-main-content .scenario-btn.active *,
-html[data-theme="light"] .home-main-content .action-btn.primary,
-html[data-theme="light"] .home-main-content .action-btn.primary *,
-html[data-theme="light"] .home-main-content .forensic-dl-btn.primary,
-html[data-theme="light"] .home-main-content .forensic-dl-btn.primary *,
-html[data-theme="light"] .home-main-content .filter-btn.active,
-html[data-theme="light"] .home-main-content .filter-btn.active *,
-html[data-theme="light"] .login-glass-card .login-submit-btn,
-html[data-theme="light"] .login-glass-card .login-submit-btn *,
-html[data-theme="light"] .login-glass-card .view-tab.active,
-html[data-theme="light"] .login-glass-card .view-tab.active * {
-  color: #ffffff !important;
-}
-
-/* Secondary nested surfaces & code blocks */
-html[data-theme="light"] .input-wrapper,
-html[data-theme="light"] .spi-pair-tracking-bar,
-html[data-theme="light"] .formula-equation-box,
-html[data-theme="light"] .cvss-vector-box,
-html[data-theme="light"] .evidence-hex-card,
-html[data-theme="light"] .code-template-viewport,
-html[data-theme="light"] .d-spec-cell,
-html[data-theme="light"] .impact-cell,
-html[data-theme="light"] .sa-kpi-pill,
-html[data-theme="light"] .ai-kpi-box,
-html[data-theme="light"] .p-stat,
-html[data-theme="light"] .view-switch-nav,
-html[data-theme="light"] pre,
-html[data-theme="light"] code {
-  background-color: #f8fafc !important;
-  border-color: rgba(15, 23, 42, 0.14) !important;
-  color: #0f172a !important;
-}
-
-/* Login form controls */
-html[data-theme="light"] .login-glass-card .input-icon,
-html[data-theme="light"] .login-glass-card .toggle-password {
-  color: #475569 !important;
-}
-
-html[data-theme="light"] .login-glass-card .checkbox-custom {
-  border-color: rgba(15, 23, 42, 0.4) !important;
-  background: #ffffff !important;
-}
-
-html[data-theme="light"] .login-glass-card input:checked + .checkbox-custom {
-  background: #0f172a !important;
-  border-color: #0f172a !important;
-}
-
-/* Left docker navigation items */
+/* 5. Left Docker navigation items (ALL 6 tabs) */
 html[data-theme="light"] .docker-nav-item,
+html[data-theme="light"] .sec-docker-nav-item,
 html[data-theme="light"] .security-docker-nav-item,
 html[data-theme="light"] .net-docker-nav-item,
 html[data-theme="light"] .data-docker-nav-item,
 html[data-theme="light"] .reports-docker-nav-item,
 html[data-theme="light"] .system-docker-nav-item {
+  background: #ffffff !important;
   color: #334155 !important;
-  background: transparent !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
 }
 
 html[data-theme="light"] .docker-nav-item:hover,
+html[data-theme="light"] .sec-docker-nav-item:hover,
 html[data-theme="light"] .security-docker-nav-item:hover,
 html[data-theme="light"] .net-docker-nav-item:hover,
 html[data-theme="light"] .data-docker-nav-item:hover,
@@ -288,30 +426,89 @@ html[data-theme="light"] .reports-docker-nav-item:hover,
 html[data-theme="light"] .system-docker-nav-item:hover {
   background: #f1f5f9 !important;
   color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.28) !important;
 }
 
-html[data-theme="light"] .docker-nav-item.active,
-html[data-theme="light"] .security-docker-nav-item.active,
-html[data-theme="light"] .net-docker-nav-item.active,
-html[data-theme="light"] .data-docker-nav-item.active,
-html[data-theme="light"] .reports-docker-nav-item.active,
-html[data-theme="light"] .system-docker-nav-item.active {
+html[data-theme="light"] .home-main-content .docker-nav-item.active,
+html[data-theme="light"] .home-main-content .sec-docker-nav-item.active,
+html[data-theme="light"] .home-main-content .security-docker-nav-item.active,
+html[data-theme="light"] .home-main-content .net-docker-nav-item.active,
+html[data-theme="light"] .home-main-content .data-docker-nav-item.active,
+html[data-theme="light"] .home-main-content .reports-docker-nav-item.active,
+html[data-theme="light"] .home-main-content .system-docker-nav-item.active {
   background: #0f172a !important;
   color: #ffffff !important;
   border-color: #0f172a !important;
 }
 
-html[data-theme="light"] .docker-nav-item.active *,
-html[data-theme="light"] .security-docker-nav-item.active *,
-html[data-theme="light"] .net-docker-nav-item.active *,
-html[data-theme="light"] .data-docker-nav-item.active *,
-html[data-theme="light"] .reports-docker-nav-item.active *,
-html[data-theme="light"] .system-docker-nav-item.active * {
+html[data-theme="light"] .home-main-content .docker-nav-item.active *,
+html[data-theme="light"] .home-main-content .sec-docker-nav-item.active *,
+html[data-theme="light"] .home-main-content .security-docker-nav-item.active *,
+html[data-theme="light"] .home-main-content .net-docker-nav-item.active *,
+html[data-theme="light"] .home-main-content .data-docker-nav-item.active *,
+html[data-theme="light"] .home-main-content .reports-docker-nav-item.active *,
+html[data-theme="light"] .home-main-content .system-docker-nav-item.active * {
   color: #ffffff !important;
   stroke: #ffffff !important;
 }
 
-/* Tables */
+/* 6. Active / Primary Dark Buttons (crisp pure white text & icons!) */
+html[data-theme="light"] .home-main-content .run-audit-btn,
+html[data-theme="light"] .home-main-content .action-btn.primary,
+html[data-theme="light"] .home-main-content .action-btn.download.primary,
+html[data-theme="light"] .home-main-content .forensic-dl-btn.primary,
+html[data-theme="light"] .home-main-content .filter-btn.active,
+html[data-theme="light"] .home-main-content .filter-pill.active,
+html[data-theme="light"] .home-main-content .status-pill.active,
+html[data-theme="light"] .home-main-content .sev-pill.active,
+html[data-theme="light"] .home-main-content .spi-select-btn.active,
+html[data-theme="light"] .home-main-content .v-tab-btn.active,
+html[data-theme="light"] .home-main-content .picker-btn.active,
+html[data-theme="light"] .login-glass-card .login-submit-btn,
+html[data-theme="light"] .login-glass-card .action-btn-primary,
+html[data-theme="light"] .login-glass-card .view-tab.active {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border-color: #0f172a !important;
+}
+
+html[data-theme="light"] .home-main-content .run-audit-btn *,
+html[data-theme="light"] .home-main-content .action-btn.primary *,
+html[data-theme="light"] .home-main-content .action-btn.download.primary *,
+html[data-theme="light"] .home-main-content .forensic-dl-btn.primary *,
+html[data-theme="light"] .home-main-content .filter-btn.active *,
+html[data-theme="light"] .home-main-content .filter-pill.active *,
+html[data-theme="light"] .home-main-content .status-pill.active *,
+html[data-theme="light"] .home-main-content .sev-pill.active *,
+html[data-theme="light"] .home-main-content .spi-select-btn.active *,
+html[data-theme="light"] .home-main-content .v-tab-btn.active *,
+html[data-theme="light"] .home-main-content .picker-btn.active *,
+html[data-theme="light"] .login-glass-card .login-submit-btn *,
+html[data-theme="light"] .login-glass-card .action-btn-primary *,
+html[data-theme="light"] .login-glass-card .view-tab.active * {
+  color: #ffffff !important;
+  stroke: currentColor !important;
+}
+
+/* Overview scenario buttons */
+html[data-theme="light"] .home-main-content .scenario-btn {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(15, 23, 42, 0.14) !important;
+}
+
+html[data-theme="light"] .home-main-content .scenario-btn.active {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border-color: #0f172a !important;
+}
+
+html[data-theme="light"] .home-main-content .scenario-btn.active * {
+  color: #ffffff !important;
+  stroke: currentColor !important;
+}
+
+/* 7. Tables, Inputs, Selects & Dropdowns */
 html[data-theme="light"] table thead th {
   background-color: #f1f5f9 !important;
   color: #0f172a !important;
@@ -326,7 +523,6 @@ html[data-theme="light"] table tbody tr:hover td {
   background-color: #f8fafc !important;
 }
 
-/* Inputs, Selects & Dropdowns */
 html[data-theme="light"] input,
 html[data-theme="light"] textarea,
 html[data-theme="light"] select,
@@ -353,27 +549,45 @@ html[data-theme="light"] textarea::placeholder {
   color: #64748b !important;
 }
 
-/* Keep alert / critical / status colors sharp */
-html[data-theme="light"] .status-pill.fail,
-html[data-theme="light"] .status-pill.threat,
-html[data-theme="light"] .status-pill.error,
-html[data-theme="light"] .badge.badge-danger,
-html[data-theme="light"] .status-critical,
-html[data-theme="light"] .status-warning,
-html[data-theme="light"] .f-sev-badge.critical,
-html[data-theme="light"] .f-sev-badge.high {
+html[data-theme="light"] .login-glass-card .input-icon,
+html[data-theme="light"] .login-glass-card .toggle-password {
+  color: #475569 !important;
+}
+
+html[data-theme="light"] .login-glass-card .checkbox-custom {
+  border-color: rgba(15, 23, 42, 0.4) !important;
+  background: #ffffff !important;
+}
+
+html[data-theme="light"] .login-glass-card input:checked + .checkbox-custom {
+  background: #0f172a !important;
+  border-color: #0f172a !important;
+}
+
+/* 8. Alert / Critical / Threat Status Colors (sharp red on white) */
+html[data-theme="light"] .home-main-content .status-pill.fail,
+html[data-theme="light"] .home-main-content .status-pill.threat,
+html[data-theme="light"] .home-main-content .status-pill.error,
+html[data-theme="light"] .home-main-content .badge.badge-danger,
+html[data-theme="light"] .home-main-content .status-critical,
+html[data-theme="light"] .home-main-content .status-warning,
+html[data-theme="light"] .home-main-content .f-sev-badge.critical,
+html[data-theme="light"] .home-main-content .f-sev-badge.high,
+html[data-theme="light"] .home-main-content .p-chip.critical,
+html[data-theme="light"] .home-main-content .p-chip.high,
+html[data-theme="light"] .home-main-content .danger {
   color: #dc2626 !important;
   border-color: rgba(220, 38, 38, 0.35) !important;
 }
 
-/* Light-mode Topology SVG canvas */
+/* 9. SVGs, Charts, Icons & Topology Canvas */
+html[data-theme="light"] .home-main-content svg:not(.tx-dot-pattern) text {
+  fill: #0f172a !important;
+}
+
 html[data-theme="light"] .topology-svg {
   background: #f8fafc !important;
   border-color: rgba(15, 23, 42, 0.14) !important;
-}
-
-html[data-theme="light"] .topology-svg text {
-  fill: #0f172a !important;
 }
 
 html[data-theme="light"] .topology-svg .node-circle {
@@ -383,4 +597,85 @@ html[data-theme="light"] .topology-svg .node-circle {
 
 html[data-theme="light"] .topology-svg .node-status-core {
   fill: #0f172a !important;
+}
+
+/* Throughput pill backgrounds inside Topology SVG */
+html[data-theme="light"] .topology-svg rect {
+  fill: #ffffff !important;
+  stroke: rgba(15, 23, 42, 0.25) !important;
+}
+
+/* Ensure subtle line connectors stay crisp in light mode */
+html[data-theme="light"] .topology-svg line[stroke="rgba(255,255,255,0.2)"],
+html[data-theme="light"] .topology-svg line[stroke="#ffffff"] {
+  stroke: rgba(15, 23, 42, 0.35) !important;
+}
+
+/* 10. Subtabs Navigation Modal / Drawer */
+html[data-theme="light"] .subtabs-menu-overlay {
+  background: rgba(255, 255, 255, 0.78) !important;
+  backdrop-filter: blur(12px);
+}
+
+html[data-theme="light"] .subtabs-card,
+html[data-theme="light"] .subtab-item {
+  background: #f8fafc !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .subtab-item:hover,
+html[data-theme="light"] .subtab-item.active {
+  background: #0f172a !important;
+  color: #ffffff !important;
+}
+
+/* 11. Final micro-fixes from 25-view WCAG contrast audit -> 0 low-contrast items */
+html[data-theme="light"] .home-main-content .format-tag,
+html[data-theme="light"] .home-main-content .control-code-tag,
+html[data-theme="light"] .home-main-content .d-health-chip,
+html[data-theme="light"] .home-main-content .net-header-badge,
+html[data-theme="light"] .home-main-content .inspector-header,
+html[data-theme="light"] .home-main-content .inspector-top-bar,
+html[data-theme="light"] .home-main-content .dissector-header,
+html[data-theme="light"] .home-main-content .forensic-inspector-card > div:first-child {
+  background: #f1f5f9 !important;
+  background-color: #f1f5f9 !important;
+  border-color: rgba(15, 23, 42, 0.16) !important;
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .home-main-content .pol-kpi-pill,
+html[data-theme="light"] .home-main-content .pol-kpi-pill *,
+html[data-theme="light"] .home-main-content .pol-kpi-pill.pass .num,
+html[data-theme="light"] .home-main-content .pol-kpi-pill.pass .lbl,
+html[data-theme="light"] .home-main-content .pol-kpi-pill.fail .num,
+html[data-theme="light"] .home-main-content .pol-kpi-pill.fail .lbl,
+html[data-theme="light"] .home-main-content .pol-kpi-pill.warning .num,
+html[data-theme="light"] .home-main-content .pol-kpi-pill.warning .lbl {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .home-main-content .official-report-card button.action-btn.download.primary,
+html[data-theme="light"] .home-main-content button.action-btn.download.primary,
+html[data-theme="light"] .home-main-content .forensic-top-bar button.forensic-dl-btn.primary,
+html[data-theme="light"] .home-main-content button.forensic-dl-btn.primary {
+  background: #0f172a !important;
+  background-color: #0f172a !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border-color: #0f172a !important;
+}
+
+html[data-theme="light"] .home-main-content .official-report-card button.action-btn.download.primary span,
+html[data-theme="light"] .home-main-content button.action-btn.download.primary span,
+html[data-theme="light"] .home-main-content .forensic-top-bar button.forensic-dl-btn.primary span,
+html[data-theme="light"] .home-main-content button.forensic-dl-btn.primary span,
+html[data-theme="light"] .home-main-content button.action-btn.download.primary svg,
+html[data-theme="light"] .home-main-content button.forensic-dl-btn.primary svg {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  color: #ffffff !important;
+  stroke: #ffffff !important;
 }
