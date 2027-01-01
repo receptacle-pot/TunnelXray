@@ -5,7 +5,6 @@ import { HomePage } from './components/HomePage';
 import { SiteFooter } from './components/SiteFooter';
 import { KineticInteractionLayer } from './components/KineticInteractionLayer';
 import { ThemeToggle } from './components/ThemeToggle';
-import { DotPattern } from '@/components/ui/dot-pattern';
 import './App.css';
 import './components/TransparentTheme.css';
 import './components/LightTheme.css';
@@ -57,17 +56,7 @@ export default function App() {
           {/* Circular Light / Dark Mode Toggle */}
           <ThemeToggle className="tx-theme-toggle-login" />
 
-          {/* Dot pattern backdrop (white dots on dark, black dots on light) */}
-          <DotPattern
-            width={32}
-            height={32}
-            cx={1.5}
-            cy={1.5}
-            cr={1.2}
-            className="tx-dot-pattern pointer-events-none fixed inset-0 h-full w-full fill-white/[0.14]"
-          />
-
-          {/* ThreeUI StructureFlow canonical background */}
+          {/* ThreeUI StructureFlow canonical rotating semi-dot circle background */}
           <ParticleScene />
 
           {/* Transparent Glassmorphic Login Card */}

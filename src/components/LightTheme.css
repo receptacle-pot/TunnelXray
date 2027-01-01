@@ -13,16 +13,15 @@ html[data-theme="light"] .viewport-container {
   color: #0f172a !important;
 }
 
-/* Crisp black dot pattern on pure white background */
-html[data-theme="light"] .home-page-container .tx-dot-pattern,
-html[data-theme="light"] .viewport-container .tx-dot-pattern {
+/* Crisp black dot pattern on pure white background (dashboard only) */
+html[data-theme="light"] .home-page-container .tx-dot-pattern {
   fill: rgba(0, 0, 0, 0.26) !important;
 }
 
-/* Tone down WebGL background on login page so white + black dots dominate cleanly */
+/* Crisp dark rotating semi-dot circle background on light login/logout page */
 html[data-theme="light"] .viewport-container .threeui-background,
 html[data-theme="light"] .viewport-container > canvas {
-  opacity: 0.06 !important;
+  opacity: 0.55 !important;
   filter: invert(1);
 }
 
