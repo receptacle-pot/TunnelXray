@@ -404,6 +404,21 @@ html[data-theme="light"] .login-badge-icon img {
   filter: invert(1);
 }
 
+html[data-theme="light"] .top-brand-pill svg,
+html[data-theme="light"] .top-brand-pill svg *,
+html[data-theme="light"] .login-badge-icon svg,
+html[data-theme="light"] .login-badge-icon svg * {
+  color: #0f172a !important;
+  stroke: #0f172a !important;
+}
+
+html[data-theme="light"] .login-badge-icon {
+  background: #f1f5f9 !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #0f172a !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08) !important;
+}
+
 /* 5. Left Docker navigation items (ALL 6 tabs) */
 html[data-theme="light"] .docker-nav-item,
 html[data-theme="light"] .sec-docker-nav-item,
@@ -1340,4 +1355,39 @@ html[data-theme="light"] .ver-icon-wrap {
   background: #f1f5f9 !important;
   border: 1px solid #cbd5e1 !important;
   color: #0f172a !important;
+}
+
+/* 15. Login / Authenticated Card Buttons (Launch Protocol Analyzer & Sign Out) */
+html[data-theme="light"] .login-glass-card .action-btn-primary {
+  background: #0f172a !important;
+  border: 1px solid #0f172a !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="light"] .login-glass-card .action-btn-primary *,
+html[data-theme="light"] .login-glass-card .action-btn-primary span,
+html[data-theme="light"] .login-glass-card .action-btn-primary svg,
+html[data-theme="light"] .login-glass-card .action-btn-primary svg * {
+  background: transparent !important;
+  border: none !important;
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+html[data-theme="light"] .login-glass-card .action-btn-secondary {
+  background: #f8fafc !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .login-glass-card .action-btn-secondary svg,
+html[data-theme="light"] .login-glass-card .action-btn-secondary svg * {
+  color: #0f172a !important;
+  stroke: #0f172a !important;
+}
+
+html[data-theme="light"] .login-glass-card .action-btn-secondary:hover {
+  background: #fef2f2 !important;
+  border-color: #fca5a5 !important;
+  color: #dc2626 !important;
 }
