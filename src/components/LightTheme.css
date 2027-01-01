@@ -1357,7 +1357,62 @@ html[data-theme="light"] .ver-icon-wrap {
   color: #0f172a !important;
 }
 
-/* 15. Login / Authenticated Card Buttons (Launch Protocol Analyzer & Sign Out) */
+/* 15. Login / Authenticated Card (Profile Header, Metrics, Launch Protocol Analyzer & Sign Out) */
+html[data-theme="light"] .authenticated-card .auth-status-badge {
+  background: #ecfdf5 !important;
+  border: 1px solid #a7f3d0 !important;
+  color: #047857 !important;
+}
+
+html[data-theme="light"] .authenticated-card .live-indicator-dot {
+  background: #059669 !important;
+  box-shadow: 0 0 8px rgba(5, 150, 105, 0.5) !important;
+}
+
+html[data-theme="light"] .authenticated-card .auth-avatar {
+  background: #f1f5f9 !important;
+  border: 1.5px solid #cbd5e1 !important;
+  color: #0f172a !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08) !important;
+}
+
+html[data-theme="light"] .authenticated-card .auth-avatar svg,
+html[data-theme="light"] .authenticated-card .auth-avatar svg * {
+  color: #0f172a !important;
+  stroke: #0f172a !important;
+}
+
+html[data-theme="light"] .authenticated-card .auth-user-name {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .authenticated-card .auth-user-email {
+  color: #475569 !important;
+}
+
+html[data-theme="light"] .authenticated-card .auth-user-role {
+  color: #0369a1 !important;
+  background: #e0f2fe !important;
+  border: 1px solid #bae6fd !important;
+}
+
+html[data-theme="light"] .authenticated-card .auth-metrics-box {
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+html[data-theme="light"] .authenticated-card .metric-label {
+  color: #64748b !important;
+}
+
+html[data-theme="light"] .authenticated-card .metric-val {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .authenticated-card .metric-val.text-green {
+  color: #047857 !important;
+}
+
 html[data-theme="light"] .login-glass-card .action-btn-primary {
   background: #0f172a !important;
   border: 1px solid #0f172a !important;
